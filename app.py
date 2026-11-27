@@ -1,7 +1,7 @@
 import os
 import secrets
 from pathlib import Path
-from flask import Flask, send_from_directory
+from flask import Flask, send_from_directory, redirect, url_for
 from flask_restx import Api, Resource
 from flask_jwt_extended import JWTManager
 from sqlalchemy import text
@@ -21,6 +21,12 @@ if not secret:
     secret=path.read_text(encoding='utf-8').strip()
 app.config['JWT_SECRET_KEY']=secret
 jwt=JWTManager(app)
+
+# Registre a página inicial antes de Api, que também registra '/'.
+@app.get('/')
+def inicio():
+    return redirect(url_for('prototipo'))
+
 api=Api(app,title='Zeladoria Urbana API',version='0.2',description='Projeto acadêmico: API RESTful de zeladoria urbana',doc='/docs',authorizations={'Bearer':{'type':'apiKey','in':'header','name':'Authorization','description':'Digite Bearer seguido de um espaço e do access_token.'}})
 for ns in (catalogo,usuarios,ocorrencias): api.add_namespace(ns,path='/api')
 

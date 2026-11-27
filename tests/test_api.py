@@ -45,3 +45,34 @@ class ApiTest(unittest.TestCase):
         me=self.c.get('/api/usuarios/me',headers=c); self.assertEqual(me.status_code,200); self.assertNotIn('senha_hash',me.json)
         self.assertEqual(self.c.put('/api/usuarios/'+str(me.json['id']),json={'nome':'Nome Novo'},headers=c).status_code,200)
         self.assertEqual(self.c.post('/api/usuarios',json={'nome':'Duplicado','email':'cidadao@example.com','senha':'Teste@12345'}).status_code,409)
+
+    def test_pagina_inicial(self):
+        r=self.c.get('/')
+        self.assertEqual(r.status_code,302)
+        self.assertTrue(r.headers['Location'].endswith('/prototipo'))
+        with self.c.get('/prototipo') as page:
+            self.assertEqual(page.status_code,200)
+
+    def test_validacao_coordenadas(self):
+        citizen=self.register('geo@example.com')
+        data={'descricao':'Teste','endereco':'Rua fictícia','categoria_id':1}
+        for key,value in [('latitude',91),('longitude',-181),('latitude','abc'),('longitude',True)]:
+            with self.subTest(key=key,value=value):
+                self.assertEqual(self.c.post('/api/ocorrencias',json={**data,key:value},headers=citizen).status_code,400)
+        r=self.c.post('/api/ocorrencias',json={**data,'latitude':-8.1,'longitude':-35.3},headers=citizen)
+        self.assertEqual(r.status_code,201)
+        self.assertEqual(r.json['latitude'],-8.1)
+        self.assertEqual(r.json['longitude'],-35.3)
+
+    def test_visitante_e_privacidade(self):
+        r=self.c.post('/api/ocorrencias',json={'descricao':'Teste privado','endereco':'Rua fictícia','categoria_id':1})
+        self.assertEqual(r.status_code,201)
+        self.assertIsNone(r.json['usuario_id'])
+        p='/api/ocorrencias/'+str(r.json['id'])
+        self.assertEqual(self.c.get(p).status_code,401)
+        citizen=self.register('privacidade@example.com')
+        self.assertEqual(self.c.get(p,headers=citizen).status_code,403)
+        t=self.c.get('/api/ocorrencias/protocolo/'+r.json['protocolo'])
+        self.assertEqual(t.status_code,200)
+        self.assertEqual(set(t.json),{'protocolo','status','categoria','criado_em'})
+        self.assertEqual(self.c.get('/api/dashboard',headers=citizen).status_code,403)
