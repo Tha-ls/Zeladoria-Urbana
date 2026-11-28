@@ -1,16 +1,32 @@
 from flask import request
-from flask_restx import Namespace, Resource, fields, abort
+from flask_restx import Namespace, Resource, fields, abort, reqparse
+from werkzeug.datastructures import FileStorage
 from sqlalchemy import select, func
 from database.connection import SessionLocal
 from models import Ocorrencia, Categoria, Secretaria, Historico
 from controllers.common import actor, body, text_field, id_field, choice, get_row, commit, STATUS, PRIORIDADES
 from views.api_schemas import request_json, history_json
 import math
+from io import BytesIO
+from pathlib import Path
+from uuid import uuid4
+from flask import send_file
+from PIL import Image, UnidentifiedImageError
+from models import Anexo
 
 ocorrencias=Namespace('ocorrencias',description='Registro, acompanhamento e atendimento de ocorrências')
 STAFF=('gestor','servidor')
 entrada=ocorrencias.model('OcorrenciaEntrada',{'descricao':fields.String(required=True,example='Buraco na rua de teste.'),'endereco':fields.String(required=True,example='Rua Exemplo, 123'),'categoria_id':fields.Integer(required=True,example=2),'bairro':fields.String,'latitude':fields.Float,'longitude':fields.Float,'origem':fields.String(enum=['App','Site','API'],example='API')})
 atendimento=ocorrencias.model('Atendimento',{'status':fields.String(required=True,enum=list(STATUS),example='Em atendimento'),'prioridade':fields.String(enum=list(PRIORIDADES)),'secretaria_id':fields.Integer,'categoria_id':fields.Integer,'observacoes':fields.String})
+
+foto_parser = reqparse.RequestParser()
+foto_parser.add_argument(
+    'foto',
+    type=FileStorage,
+    location='files',
+    required=True,
+    help='Arquivo de imagem JPEG, PNG ou WebP (máximo de 5 MB).',
+)
 
 def allowed(s,id):
     u=actor(s); r=get_row(s,Ocorrencia,id)
@@ -82,11 +98,121 @@ class RequestItem(Resource):
     def delete(self,id):
         with SessionLocal() as s:
             u,r=allowed(s,id)
-            if u.perfil not in STAFF and r.status!='Aberta': abort(409,'Só é possível excluir ocorrências abertas.')
+            if u.perfil not in STAFF and r.status!='Aberta': abort(409,'Só é possível editar ocorrências abertas.')
             if u.perfil=='servidor': abort(403,'Somente gestores ou o cidadão responsável podem excluir.')
             s.delete(r); commit(s); return '',204
 
+@ocorrencias.route('/ocorrencias/<int:id>/foto')
+class RequestPhoto(Resource):
+    @ocorrencias.expect(foto_parser)
+    @ocorrencias.doc(
+        security='Bearer',
+        responses={
+            201: 'Foto enviada',
+            400: 'Arquivo inválido',
+            401: 'Não autenticado',
+            403: 'Proibido',
+            404: 'Ocorrência não encontrada',
+            409: 'A ocorrência já possui foto',
+        },
+    )
+    def post(self, id):
+        with SessionLocal() as s:
+            allowed(s, id)
+
+            existente = s.scalar(
+                select(Anexo).where(Anexo.ocorrencia_id == id)
+            )
+            if existente is not None:
+                abort(409, 'A ocorrência já possui uma foto.')
+
+            arquivo = request.files.get('foto')
+            if arquivo is None:
+                abort(400, 'Envie o arquivo no campo "foto".')
+
+            conteudo = arquivo.stream.read(5 * 1024 * 1024 + 1)
+            if not conteudo:
+                abort(400, 'O arquivo está vazio.')
+            if len(conteudo) > 5 * 1024 * 1024:
+                abort(400, 'A foto deve ter no máximo 5 MB.')
+
+            try:
+                imagem = Image.open(BytesIO(conteudo))
+                imagem.verify()
+                formato = imagem.format
+            except (UnidentifiedImageError, OSError, ValueError):
+                abort(400, 'O arquivo não é uma imagem válida.')
+
+            extensoes = {
+                'JPEG': ('image/jpeg', '.jpg'),
+                'PNG': ('image/png', '.png'),
+                'WEBP': ('image/webp', '.webp'),
+            }
+            if formato not in extensoes:
+                abort(400, 'Formato permitido: JPEG, PNG ou WebP.')
+
+            tipo_mime, extensao = extensoes[formato]
+            nome_arquivo = f'{uuid4().hex}{extensao}'
+            pasta_uploads = Path(__file__).resolve().parents[1] / 'uploads'
+            pasta_uploads.mkdir(parents=True, exist_ok=True)
+            caminho = pasta_uploads / nome_arquivo
+            caminho.write_bytes(conteudo)
+
+            anexo = Anexo(
+                nome_arquivo=nome_arquivo,
+                tipo_mime=tipo_mime,
+                ocorrencia_id=id,
+            )
+            s.add(anexo)
+
+            try:
+                commit(s)
+            except Exception:
+                caminho.unlink(missing_ok=True)
+                raise
+
+            return {
+                'id': anexo.id,
+                'ocorrencia_id': anexo.ocorrencia_id,
+                'tipo_mime': anexo.tipo_mime,
+            }, 201
+
+    @ocorrencias.doc(
+        security='Bearer',
+        responses={
+            200: 'Foto da ocorrência',
+            401: 'Não autenticado',
+            403: 'Proibido',
+            404: 'Foto ou ocorrência não encontrada',
+        },
+    )
+    def get(self, id):
+        with SessionLocal() as s:
+            allowed(s, id)
+
+            anexo = s.scalar(
+                select(Anexo).where(Anexo.ocorrencia_id == id)
+            )
+            if anexo is None:
+                abort(404, 'A ocorrência não possui foto.')
+
+            caminho = (
+                Path(__file__).resolve().parents[1]
+                / 'uploads'
+                / anexo.nome_arquivo
+            )
+            if not caminho.is_file():
+                abort(404, 'Arquivo da foto não encontrado.')
+
+            return send_file(
+                caminho,
+                mimetype=anexo.tipo_mime,
+                as_attachment=False,
+            )
+
+
 @ocorrencias.route('/ocorrencias/<int:id>/status')
+
 class Status(Resource):
     @ocorrencias.expect(atendimento)
     @ocorrencias.doc(security='Bearer',responses={200:'OK',400:'Dados inválidos',401:'Não autenticado',403:'Proibido',404:'Não encontrado'})
@@ -102,7 +228,6 @@ class Status(Resource):
             if 'observacoes' in d: r.observacoes=text_field(d,'observacoes',4000,False)
             history(s,r,u,r.observacoes if 'observacoes' in d else 'Atendimento atualizado.'); commit(s)
             return request_json(r)
-
 @ocorrencias.route('/ocorrencias/<int:id>/historico')
 class History(Resource):
     @ocorrencias.doc(security='Bearer',responses={200:'OK',401:'Não autenticado',403:'Proibido',404:'Não encontrado'})
