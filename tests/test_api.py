@@ -76,3 +76,46 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(t.status_code,200)
         self.assertEqual(set(t.json),{'protocolo','status','categoria','criado_em'})
         self.assertEqual(self.c.get('/api/dashboard',headers=citizen).status_code,403)
+
+    def test_dashboard_indicadores_e_filtros(self):
+        gestor=self.login('gestor@example.com')
+        citizen=self.register('cidadao_dash@example.com')
+
+        # 1. Banco vazio deve retornar zeros e listar categorias cadastradas com 0
+        vazio=self.c.get('/api/dashboard',headers=gestor)
+        self.assertEqual(vazio.status_code,200)
+        self.assertEqual(vazio.json['total'],0)
+        self.assertEqual(vazio.json['por_categoria'],{'Teste':0})
+        self.assertEqual(vazio.json['por_status']['Aberta'],0)
+
+        # 2. Cidadão comum não pode acessar dashboard (403)
+        self.assertEqual(self.c.get('/api/dashboard',headers=citizen).status_code,403)
+
+        # 3. Cria segunda categoria (sem ocorrências) e duas ocorrências na primeira
+        cat2=self.c.post('/api/categorias',json={'nome':'Categoria Vazia','secretaria_id':1},headers=gestor)
+        self.assertEqual(cat2.status_code,201)
+
+        r1=self.c.post('/api/ocorrencias',json={'descricao':'Ocorrência 1','endereco':'Rua A','categoria_id':1},headers=citizen).json
+        r2=self.c.post('/api/ocorrencias',json={'descricao':'Ocorrência 2','endereco':'Rua B','categoria_id':1},headers=citizen).json
+        self.c.patch(f"/api/ocorrencias/{r2['id']}/status",json={'status':'Resolvida'},headers=gestor)
+
+        # 4. Confere contagens reais e categoria sem ocorrência
+        dash=self.c.get('/api/dashboard',headers=gestor).json
+        self.assertEqual(dash['total'],2)
+        self.assertEqual(dash['por_status']['Aberta'],1)
+        self.assertEqual(dash['por_status']['Resolvida'],1)
+        self.assertEqual(dash['por_categoria']['Teste'],2)
+        self.assertEqual(dash['por_categoria']['Categoria Vazia'],0)
+
+        # 5. Confere filtros de status e período e rejeição de parâmetros inválidos
+        abertas=self.c.get('/api/dashboard?dias=7&status=abertas',headers=gestor).json
+        self.assertEqual(abertas['total'],1)
+        self.assertEqual(abertas['por_status']['Aberta'],1)
+        self.assertEqual(abertas['por_status']['Resolvida'],0)
+
+        resolvidas=self.c.get('/api/dashboard?dias=30&status=resolvidas',headers=gestor).json
+        self.assertEqual(resolvidas['total'],1)
+        self.assertEqual(resolvidas['por_status']['Resolvida'],1)
+
+        self.assertEqual(self.c.get('/api/dashboard?dias=99',headers=gestor).status_code,400)
+        self.assertEqual(self.c.get('/api/dashboard?status=Inexistente',headers=gestor).status_code,400)
