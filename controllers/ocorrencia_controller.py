@@ -8,6 +8,13 @@ from models import Ocorrencia, Categoria, Secretaria, Historico
 from controllers.common import actor, body, text_field, id_field, choice, get_row, commit, STATUS, PRIORIDADES
 from views.api_schemas import request_json, history_json
 import math
+import os
+import json
+from collections import Counter
+from threading import Lock
+from time import monotonic
+from urllib.parse import urlencode
+from urllib.request import urlopen
 from io import BytesIO
 from pathlib import Path
 from uuid import uuid4
@@ -94,7 +101,10 @@ class RequestItem(Resource):
         with SessionLocal() as s:
             u,r=allowed(s,id)
             if u.perfil not in STAFF and r.status!='Aberta': abort(409,'Só é possível editar ocorrências abertas.')
-            fill(s,r,d); history(s,r,u,'Dados da ocorrência editados.'); commit(s)
+            old_location=(r.latitude,r.longitude,r.endereco)
+            fill(s,r,d)
+            if old_location!=(r.latitude,r.longitude,r.endereco): r.publicar_mapa=False
+            history(s,r,u,'Dados da ocorrência editados.'); commit(s)
             return request_json(r)
     @ocorrencias.doc(security='Bearer',responses={204:'Excluído',401:'Não autenticado',403:'Proibido',404:'Não encontrado',409:'Já em atendimento'})
     def delete(self,id):
@@ -111,6 +121,59 @@ class RequestItem(Resource):
                     from flask import current_app
                     current_app.logger.warning('Falha ao remover arquivo de anexo', exc_info=True)
             return '',204
+
+# O mapa coletivo só recebe registros compartilhados voluntariamente.
+mapa_publicacao=ocorrencias.model('PublicacaoMapa', {'publicar':fields.Boolean(required=True)})
+
+@ocorrencias.route('/ocorrencias/<int:id>/mapa-publico')
+class PublicacaoMapa(Resource):
+    @ocorrencias.expect(mapa_publicacao)
+    @ocorrencias.doc(security='Bearer', responses={200:'Preferência atualizada',400:'Dados inválidos',401:'Não autenticado',403:'Somente o autor'})
+    def patch(self,id):
+        d=body()
+        if type(d.get('publicar')) is not bool: abort(400,'Informe publicar como booleano.')
+        with SessionLocal() as s:
+            u=actor(s); r=get_row(s,Ocorrencia,id)
+            if r.usuario_id!=u.id: abort(403,'Somente o autor pode compartilhar a ocorrência.')
+            if d['publicar'] and (r.latitude is None or r.longitude is None): abort(400,'A ocorrência precisa ter coordenadas.')
+            r.publicar_mapa=d['publicar']; commit(s)
+            return {'publicar_mapa':r.publicar_mapa}
+
+@ocorrencias.route('/ocorrencias/mapa-publico')
+class MapaPublico(Resource):
+    @ocorrencias.doc(security='Bearer', responses={200:'Pontos aproximados compartilhados; autenticação opcional'})
+    def get(self):
+        with SessionLocal() as s:
+            u=actor(s,optional=True)
+            q=select(Ocorrencia.latitude,Ocorrencia.longitude,Ocorrencia.status,Categoria.nome).join(Categoria,Ocorrencia.categoria_id==Categoria.id).where(Ocorrencia.publicar_mapa.is_(True),Ocorrencia.usuario_id.is_not(None),Ocorrencia.latitude.is_not(None),Ocorrencia.longitude.is_not(None))
+            if u: q=q.where(Ocorrencia.usuario_id!=u.id)
+            # Grade de cerca de 1 km: não há protocolo, id, endereço ou autor.
+            pontos=Counter((round(lat,2),round(lng,2),status,cat) for lat,lng,status,cat in s.execute(q))
+            return [{'latitude':lat,'longitude':lng,'status':status,'categoria':cat,'quantidade':n} for (lat,lng,status,cat),n in sorted(pontos.items())]
+
+_geocode_lock=Lock()
+_geocode_last=0.0
+
+@ocorrencias.route('/mapa/buscar-endereco')
+class BuscarEndereco(Resource):
+    @ocorrencias.doc(params={'q':'Endereço público a localizar'},responses={200:'Resultados',400:'Consulta inválida',429:'Aguarde',503:'Serviço externo indisponível'})
+    def get(self):
+        global _geocode_last
+        q=request.args.get('q','').strip()
+        if not 3<=len(q)<=180: abort(400,'Informe um endereço entre 3 e 180 caracteres.')
+        key=os.environ.get('GEOAPIFY_API_KEY','').strip()
+        if not key: abort(503,'Busca de endereços externos ainda não configurada. Use endereços dos seus registros ou navegue pelo mapa.')
+        if not _geocode_lock.acquire(blocking=False): abort(429,'Aguarde alguns segundos e tente novamente.')
+        try:
+            if monotonic()-_geocode_last<1.2: abort(429,'Aguarde alguns segundos e tente novamente.')
+            _geocode_last=monotonic()
+            url='https://api.geoapify.com/v1/geocode/search?'+urlencode({'text':q,'format':'json','filter':'countrycode:br','lang':'pt','limit':5,'apiKey':key})
+            try:
+                with urlopen(url,timeout=6) as response: payload=json.load(response)
+                return [{'latitude':float(r['lat']),'longitude':float(r['lon']),'endereco':str(r['formatted'])} for r in payload.get('results',[])[:5] if 'lat' in r and 'lon' in r and 'formatted' in r]
+            except Exception:
+                abort(503,'Busca externa indisponível. Tente novamente ou navegue pelo mapa.')
+        finally: _geocode_lock.release()
 
 @ocorrencias.route('/ocorrencias/<int:id>/foto')
 class RequestPhoto(Resource):

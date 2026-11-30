@@ -17,7 +17,8 @@ button{font:inherit;cursor:pointer;border:0}.app{min-height:100vh}
 .btn{width:100%;padding:13px 16px;border-radius:14px;background:#0b3b82;color:#fff;font-weight:700;margin-top:10px}.btn.alt{background:#fff;color:#0b3b82;border:1px solid #b9c8dc}.btn.green{background:#15945b}
 .input{background:#f6f8fb;border:1px solid #d7e0eb;padding:13px;border-radius:12px;margin:8px 0;color:#0d2854;width:100%;font:inherit}.input::placeholder{color:#8794a8}.screen input,.screen textarea,.screen select{font:inherit;color:#0d2854;background:#f8fafc;border:1px solid #cbd7e6;border-radius:10px;padding:11px;width:100%;margin:6px 0}.screen textarea{resize:vertical;min-height:90px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.cat{padding:15px 8px;background:#f7f9fc;border:1px solid #e0e7f0;border-radius:14px;text-align:center;font-weight:700;font-size:13px;color:#0d2854;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:82px}.cat span{display:block;font-size:24px;line-height:1;margin-bottom:7px}.site-grid .cat{color:#0d2854}
-.map{height:280px;border-radius:18px;background:#dfead8;position:relative;overflow:hidden;border:1px solid #b9cbd9;isolation:isolate;touch-action:pan-y}.map:before,.map:after{content:none}.map-scene{position:absolute;inset:-25%;width:150%;height:150%;transform-origin:center center;background-color:#e5eddc;background-image:linear-gradient(30deg,transparent 47%,#fff 47%,#fff 51%,transparent 51%),linear-gradient(118deg,transparent 43%,#fff 43%,#fff 47%,transparent 47%),linear-gradient(90deg,transparent 48%,#c4d9b9 48%,#c4d9b9 50%,transparent 50%),linear-gradient(0deg,transparent 48%,#c4d9b9 48%,#c4d9b9 50%,transparent 50%),repeating-linear-gradient(0deg,transparent 0 58px,#d5e3cb 59px 62px),repeating-linear-gradient(90deg,transparent 0 68px,#d5e3cb 69px 72px);cursor:grab;user-select:none}.map-scene:active{cursor:grabbing}.map-scene:before{content:"";position:absolute;left:5%;top:15%;width:90%;height:12px;background:#fdfdf9;border:1px solid #d8d8ca;transform:rotate(-24deg);box-shadow:0 42px 0 #fdfdf9,0 84px 0 #fdfdf9,0 126px 0 #fdfdf9}.map-scene:after{content:"";position:absolute;left:15%;top:0;width:10px;height:100%;background:#fdfdf9;border:1px solid #d8d8ca;transform:rotate(17deg);box-shadow:90px 0 0 #fdfdf9,180px 0 0 #fdfdf9,270px 0 0 #fdfdf9}.pin{position:absolute;font-size:25px;z-index:3;left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%);border:0;background:transparent;padding:3px;filter:drop-shadow(0 2px 2px #18345c55);cursor:pointer}.pin:focus{outline:3px solid #2b559c;border-radius:50%}.p1{--x:23%;--y:24%;left:var(--x);top:var(--y)}.p2{--x:65%;--y:48%;left:var(--x);top:var(--y)}.p3{--x:43%;--y:70%;left:var(--x);top:var(--y)}.map-controls{position:absolute;right:10px;top:10px;z-index:6;display:flex;flex-direction:column;gap:5px}.map-controls button{background:#fff;color:#173663;border:1px solid #b9c8d9;border-radius:8px;width:34px;height:34px;font-weight:800;box-shadow:0 2px 6px #17366322}.map-hint{position:absolute;left:10px;bottom:10px;z-index:5;background:#ffffffeb;padding:7px 10px;border-radius:8px;font-size:11px;color:#264367;box-shadow:0 2px 8px #17366318;pointer-events:none}.map-popup{position:absolute;left:10px;top:10px;z-index:7;max-width:calc(100% - 65px);background:#fff;padding:10px 12px;border-radius:10px;box-shadow:0 4px 18px #17366330;font-size:12px;display:none}.map-popup b{display:block;margin-bottom:4px}.map-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.map-tools button{background:#edf3fb;color:#173663;padding:8px 10px;border-radius:8px;font-size:12px}
+.map{height:280px;border-radius:18px;background:#dfead8;position:relative;overflow:hidden;border:1px solid #b9cbd9;isolation:isolate;touch-action:pan-y}.map-scene{position:absolute;inset:-25%;width:150%;height:150%;transform-origin:center center;background-color:#e5eddc;background-image:linear-gradient(30deg,transparent 47%,#fff 47%,#fff 51%,transparent 51%),linear-gradient(118deg,transparent 43%,#fff 43%,#fff 47%,transparent 47%),linear-gradient(90deg,transparent 48%,#c4d9b9 48%,#c4d9b9 50%,transparent 50%),linear-gradient(0deg,transparent 48%,#c4d9b9 48%,#c4d9b9 50%,transparent 50%),repeating-linear-gradient(0deg,transparent 0 58px,#d5e3cb 59px 62px),repeating-linear-gradient(90deg,transparent 0 68px,#d5e3cb 69px 72px);cursor:grab;user-select:none}.map-scene:active{cursor:grabbing}.pin{position:absolute;font-size:25px;z-index:3;left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%);border:0;background:transparent;padding:3px;filter:drop-shadow(0 2px 2px #18345c55);cursor:pointer}.map-controls{position:absolute;right:10px;top:10px;z-index:6;display:flex;flex-direction:column;gap:5px}.map-controls button{background:#fff;color:#173663;border:1px solid #b9c8d9;border-radius:8px;width:34px;height:34px;font-weight:800;box-shadow:0 2px 6px #17366322}.map-hint{position:absolute;left:10px;bottom:10px;z-index:5;background:#ffffffeb;padding:7px 10px;border-radius:8px;font-size:11px;color:#264367;box-shadow:0 2px 8px #17366318;pointer-events:none}.map-popup{position:absolute;left:10px;top:10px;z-index:7;max-width:calc(100% - 65px);background:#fff;padding:10px 12px;border-radius:10px;box-shadow:0 4px 18px #17366330;font-size:12px;display:none}.map-popup b{display:block;margin-bottom:4px}.map-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.map-tools button{background:#edf3fb;color:#173663;padding:8px 10px;border-radius:8px;font-size:12px}
+.mapa-leaflet{height:280px;width:100%;border-radius:18px;border:2px solid #b9cbd9;z-index:1}.mapa-leaflet.grande{height:520px}.mapa-leaflet.huge{height:560px}.mapa-leaflet.pick{height:220px;border-radius:12px;margin:8px 0;border:1px solid #cbd7e6}
 .card{background:#fff;border:1px solid #dce5ef;border-radius:15px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #18345c0a}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.status{font-size:11px;font-weight:800;border-radius:20px;padding:5px 8px;background:#fff1c9;color:#a56800}.status.blue{background:#dcecff;color:#145aaf}.status.green{background:#d8f5e6;color:#087344}
 .bottom{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;bottom:0;background:#fff;border-top:1px solid #e0e6ee;margin:20px -20px -22px}.bottom button{padding:13px 3px;background:white;color:#65738a;font-size:11px}.bottom button.active{color:#0b3b82;font-weight:800}
 .welcome-info{margin-top:20px;padding:16px 14px;background:#f6f9fd;border:1px solid #dce5ef;border-radius:16px}.welcome-title{text-align:center;font-size:15px;font-weight:800;margin-bottom:14px}.welcome-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.welcome-steps>div{text-align:center}.welcome-steps span{width:28px;height:28px;border-radius:50%;background:#0b3b82;color:white;display:grid;place-items:center;margin:0 auto 6px;font-weight:800;font-size:12px}.welcome-steps b{display:block;font-size:11px}.welcome-steps small{display:block;color:#71809a;font-size:9px;line-height:1.2;margin-top:3px}.welcome-info p{font-size:11px;line-height:1.4;color:#71809a;text-align:center;margin:14px 2px 0}.filters{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.filter{background:#f6f8fb;border:1px solid #d7e0eb;padding:11px;border-radius:10px;color:#5f6f86;font-size:12px}.priority{font-size:11px;font-weight:800;border-radius:20px;padding:5px 8px;background:#ffe0e0;color:#a52b2b}.sei{border-left:4px solid #15945b;background:#eefaf4;padding:14px;border-radius:12px;margin:12px 0}.timeline{border-left:2px solid #c8d5e5;margin:14px 0 14px 8px;padding-left:18px}.timeline p{margin:10px 0}.check{width:64px;height:64px;border-radius:50%;background:#d8f5e6;color:#0b8b55;display:grid;place-items:center;font-size:34px;margin:45px auto 18px}
@@ -27,11 +28,14 @@ button{font:inherit;cursor:pointer;border:0}.app{min-height:100vh}
 .admin{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:210px 1fr;gap:18px}.side{background:#0b2c5c;color:white;border-radius:18px;padding:20px;min-height:700px}.side button{width:100%;text-align:left;padding:12px;background:transparent;color:white;border-radius:10px;margin:3px 0}.side button.active,.side button:hover{background:#174b8e}.dash{background:white;border-radius:18px;padding:24px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{border:1px solid #dfe7f0;border-radius:15px;padding:18px}.stat b{font-size:30px}.table{margin-top:18px;border:1px solid #dfe7f0;border-radius:14px;overflow:hidden}.tr{display:grid;grid-template-columns:80px 1fr 1fr 120px 100px;padding:13px;border-bottom:1px solid #edf1f5;align-items:center}.tr.head{font-weight:800;background:#f6f8fb}.tr button{background:#eaf1fa;color:#0b3b82;padding:7px 10px;border-radius:8px}
 .card{overflow-wrap:anywhere}.toast{position:fixed;right:22px;bottom:22px;background:#0b3b82;color:white;padding:13px 16px;border-radius:12px;display:none;box-shadow:0 10px 30px #0003}
 @media(max-width:800px){.site-nav{align-items:flex-start;gap:12px;flex-direction:column}.site-nav-links{justify-content:flex-start}.site-nav-links button{margin-left:0}.admin{grid-template-columns:1fr}.side{min-height:auto}.site-grid{grid-template-columns:repeat(3,1fr)}.site-hero h1{font-size:32px}.tr{grid-template-columns:60px 1fr 90px}.tr span:nth-child(3){display:none}.top{padding:0 12px}.page{padding:14px}.report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.report-grid{grid-template-columns:1fr}.dash{padding:16px}.report-panel{padding:15px}.bar-row{grid-template-columns:88px minmax(35px,1fr) 30px;gap:7px}}
-
 .report-toolbar{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0 18px}.report-controls{display:flex;gap:10px;flex-wrap:wrap}.report-controls label{font-size:12px;font-weight:700;color:#52627a;display:flex;flex-direction:column;gap:6px}.report-controls select{min-width:145px;padding:10px 12px;border:1px solid #d5dfeb;border-radius:10px;background:#f8fafc;color:#18345c;font:inherit}.report-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.report-stat{border:1px solid #dfe7f0;border-radius:15px;padding:16px;background:#fff}.report-stat .metric{font-size:27px;font-weight:800;display:block;margin:8px 0 4px;color:#142e60}.report-stat small{color:#71809a}.metric-icon{width:34px;height:34px;border-radius:10px;background:#eaf1ff;display:grid;place-items:center}.report-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:14px}.report-panel{border:1px solid #dfe7f0;border-radius:16px;padding:20px;background:#fff;min-width:0}.report-panel h2{font-size:17px;margin:0 0 5px}.report-subtitle{font-size:12px;color:#71809a;margin:0 0 20px}.bar-row{display:grid;grid-template-columns:110px minmax(40px,1fr) 38px;gap:10px;align-items:center;margin:17px 0;font-size:13px}.bar-track{height:12px;background:#edf2f8;border-radius:99px;overflow:hidden}.bar-fill{height:100%;background:#2b559c;border-radius:99px;transition:width .2s}.bar-count{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.status-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#52627a}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.report-note{margin-top:14px;padding:11px 13px;background:#fff8e7;border:1px solid #f0dfb0;color:#765719;border-radius:10px;font-size:12px;line-height:1.45}.report-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}.report-actions .btn{width:auto;margin:0}.report-actions .helper{flex:1;min-width:220px}.report-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}.report-table th,.report-table td{text-align:left;padding:10px 8px;border-bottom:1px solid #edf1f5}.report-table th{color:#52627a;background:#f8fafc}.report-table-wrap{overflow-x:auto}
 .large-text{font-size:112%}.high-contrast{filter:contrast(1.22)}.reduce-motion *{transition:none!important;animation:none!important}
+.leaflet-popup-content{font-family:inherit;color:#0d2854;font-size:13px;line-height:1.5}.leaflet-popup-content-wrapper{border-radius:10px}
 </style>
-<link rel="stylesheet" id="zeladoria-ux-css" href="/static/zeladoria-ux.css?v=1">
+<link rel="stylesheet" id="zeladoria-ux-css" href="/static/zeladoria-ux.css?v=4">
+<link rel="stylesheet" href="/static/zeladoria-map-nav.css?v=3">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <div class="app">
@@ -72,7 +76,8 @@ button{font:inherit;cursor:pointer;border:0}.app{min-height:100vh}
   </div>
   <div id="a4" class="screen" style="display:none">
     <h1 id="appGreeting">Olá, visitante 👋</h1><p class="muted">Vamos cuidar da nossa cidade?</p>
-    <input id="appAddressSearch" class="input" type="search" placeholder="🔎 Buscar por endereço..." oninput="filterMapByAddress(this.value)" aria-label="Buscar por endereço"><div class="map"><button class="pin p1" type="button" aria-label="Ocorrência de buraco" data-title="Buraco na via" data-info="Rua das Flores • Em análise">📍</button><button class="pin p2" type="button" aria-label="Ocorrência de lixo" data-title="Lixo acumulado" data-info="Avenida Central • Aberta">📍</button><button class="pin p3" type="button" aria-label="Poda de árvore" data-title="Poda de árvore" data-info="Praça do Sol • Resolvida">📍</button></div><p class="map-caption">Mapa ilustrativo, sem geolocalização real. Arraste e use +/−.</p>
+    <div id="mapa-app" class="mapa-leaflet" style="height:280px"></div>
+    
     <div class="card" style="margin-top:16px"><b>📋 Acompanhe suas solicitações</b><p class="muted">Depois de registrar um problema, ele aparecerá em Minhas solicitações com o status atualizado.</p><button class="btn" onclick="go('a5')">＋ Nova solicitação</button><button class="btn alt" onclick="go('a7');refreshAppRequests()">Ver minhas solicitações</button><button class="btn alt" onclick="go('a7');refreshAppRequests(true)">↻ Atualizar acompanhamento</button></div>
     <div class="bottom"><button class="active" onclick="go('a4')">🏠<br>Início</button><button onclick="go('a7')">📋<br>Solicitações</button><button onclick="go('a5')">➕<br>Solicitar</button><button onclick="go('a10')">👤<br>Perfil</button></div>
   </div>
@@ -90,7 +95,10 @@ button{font:inherit;cursor:pointer;border:0}.app{min-height:100vh}
     <div class="field">
   <label for="appRequestPhoto">Foto (opcional)</label><input id="appRequestPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small class="helper">JPEG, PNG ou WebP. Máximo de 5 MB.</small></div>
     <div class="field"><label for="appRequestAddress">Endereço ou localização *</label><input id="appRequestAddress" placeholder="Digite o endereço ou ponto de referência" required></div>
-    <button class="btn alt" type="button" onclick="useDemoLocation()">📍 Usar localização demonstrativa</button>
+    <button class="btn alt" type="button" onclick="usarGeolocalizacao('app')">📍 Usar minha localização atual</button>
+    <div id="mapa-app-select" class="mapa-leaflet pick"></div>
+    <small class="helper">Clique no mapa para marcar a localização exata (opcional).</small>
+    <button type="button" class="back" onclick="resetMapaSelecao('app');toast('Localização removida.')">Limpar localização</button><input type="hidden" id="appLat"><input type="hidden" id="appLng">
     <div class="field"><label for="appRequestDescription">Descrição do problema *</label><textarea id="appRequestDescription" placeholder="Descreva o que está acontecendo..." required></textarea></div>
     <button class="btn green" onclick="submitAppRequest()">Enviar solicitação</button>
   </div>
@@ -109,6 +117,7 @@ button{font:inherit;cursor:pointer;border:0}.app{min-height:100vh}
   </div>
   <div id="a11" class="screen" style="display:none">
      <button class="back" onclick="go('a10')">← Voltar</button><h1>Notificações</h1><p class="muted">Atualizações sobre suas solicitações.</p><div id="appNotificationsDynamic"></div></div>
+   <div id="a12" class="screen" style="display:none"></div>
    <div id="a10" class="screen" style="display:none">
     <button class="back" onclick="go('a4')">← Voltar</button><h1>Perfil</h1>
     <div class="card" style="text-align:center"><div style="font-size:50px">👤</div><b id="appProfileName">Visitante</b><br><small class="muted" id="appProfileEmail">Sem conta conectada</small></div>
@@ -124,15 +133,21 @@ button{font:inherit;cursor:pointer;border:0}.app{min-height:100vh}
   <div id="siteHome">
     <div class="site-hero"><h1>Juntos por uma cidade melhor</h1><p>Sua solicitação faz a diferença. Ajude a manter nossa cidade limpa, segura e bem cuidada.</p><button class="btn" style="width:190px" onclick="startSiteRequest()">Reportar um problema</button></div>
     <h2>O que você pode solicitar?</h2><div class="site-grid"><button class="cat" onclick="startSiteRequest('Iluminação')"><span>💡</span>Iluminação</button><button class="cat" onclick="startSiteRequest('Buraco')"><span>🕳️</span>Buraco</button><button class="cat" onclick="startSiteRequest('Lixo')"><span>🗑️</span>Lixo</button><button class="cat" onclick="startSiteRequest('Poda')"><span>🌳</span>Poda</button><button class="cat" onclick="startSiteRequest('Sinalização')"><span>🚧</span>Sinalização</button><button class="cat" onclick="startSiteRequest('Acessibilidade')"><span>♿</span>Acessibilidade</button></div>
-    <div class="card"><h2>Mapa ilustrativo de ocorrências</h2><div class="map"><button class="pin p1" type="button" aria-label="Buraco na via" data-title="Buraco na via" data-info="Rua das Flores • Em análise">📍</button><button class="pin p2" type="button" aria-label="Lixo acumulado" data-title="Lixo acumulado" data-info="Avenida Central • Aberta">📍</button><button class="pin p3" type="button" aria-label="Poda de árvore" data-title="Poda de árvore" data-info="Praça do Sol • Resolvida">📍</button></div></div>
+    <div class="card"><h2>Mapa de ocorrências</h2><div id="mapa-site-home" class="mapa-leaflet" style="height:340px"></div></div>
   </div>
   <div id="siteAbout" style="display:none"><div class="card"><h1>Sobre a plataforma</h1><p>Uma plataforma para aproximar cidadãos e equipes responsáveis pela manutenção da cidade.</p><p>O cidadão registra problemas, acompanha o andamento e recebe atualizações.</p></div></div>
-  <div id="siteMap" style="display:none"><div class="card"><h1>Mapa ilustrativo de ocorrências</h1><div class="map" style="height:520px"><button class="pin p1" type="button" aria-label="Buraco na via" data-title="Buraco na via" data-info="Rua das Flores • Em análise">📍</button><button class="pin p2" type="button" aria-label="Lixo acumulado" data-title="Lixo acumulado" data-info="Avenida Central • Aberta">📍</button><button class="pin p3" type="button" aria-label="Poda de árvore" data-title="Poda de árvore" data-info="Praça do Sol • Resolvida">📍</button></div></div></div>
+  <div id="siteMap" style="display:none"><div class="card"><h1>Mapa de ocorrências</h1><div id="mapa-site" class="mapa-leaflet grande"></div></div></div>
   <div id="siteRequest" style="display:none">
     <div class="site-form"><button class="back" onclick="siteSection('home')">← Voltar ao site</button><h1>Registrar uma ocorrência</h1><p class="muted">Você pode registrar um problema como visitante. Guarde o protocolo.</p>
       <form id="siteRequestForm" onsubmit="submitSiteRequest(event)">
         <div class="field"><label for="requestCategory">Categoria do problema *</label><select id="requestCategory" required><option value="">Selecione uma categoria</option><option>Iluminação</option><option>Buraco</option><option>Lixo</option><option>Poda</option><option>Sinalização</option><option>Acessibilidade</option><option>Outro</option></select></div>
         <div class="field"><label for="requestAddress">Endereço ou localização *</label><input id="requestAddress" placeholder="Ex.: Rua das Flores, próximo ao nº 123" required></div>
+        <div class="field"><label>Marque no mapa (opcional)</label>
+          <button class="btn alt" type="button" onclick="usarGeolocalizacao('site')">📍 Usar minha localização atual</button>
+          <div id="mapa-site-select" class="mapa-leaflet pick"></div>
+          <small class="helper">Clique no mapa para marcar a localização exata da ocorrência.</small>
+          <button type="button" class="back" onclick="resetMapaSelecao('site');toast('Localização removida.')">Limpar localização</button><input type="hidden" id="siteLat"><input type="hidden" id="siteLng">
+        </div>
         <div class="field"><label for="requestDescription">Descrição do problema *</label><textarea id="requestDescription" placeholder="Descreva o que aconteceu e indique pontos de referência..." required></textarea></div>
         <div class="field"><label for="requestPhoto">Foto (opcional)</label><input id="requestPhoto" type="file" accept="image/jpeg,image/png,image/webp"><span class="helper">JPEG, PNG ou WebP. Máximo de 5 MB.</span></div>
         <div class="field"><label for="requestContact">E-mail para receber atualizações (opcional)</label><input id="requestContact" type="email" placeholder="Ainda não implementado" disabled></div>
@@ -161,7 +176,7 @@ button{font:inherit;cursor:pointer;border:0}.app{min-height:100vh}
 <div id="adDash"><h1>Dashboard</h1><p class="muted">Indicadores reais do banco de dados local.</p><div class="stats"><div class="stat">Total de solicitações<br><b id="dashTotal">0</b></div><div class="stat">Em análise<br><b id="dashAnalysis">0</b></div><div class="stat">Resolvidas<br><b id="dashResolved">0</b></div></div><div class="card"><h3>Solicitações por categoria</h3><div id="dashCategories"></div></div><div class="card"><h3>Integração SEI</h3><p class="muted">Fora do escopo do projeto (sem conexão ou protocolos oficiais).</p></div><h2>Solicitações recentes</h2><div class="table"><div class="tr head"><span>ID</span><span>Categoria</span><span>Localização</span><span>Status</span><span>Ação</span></div><div id="adminRecentRows"></div></div></div>
 <div id="adRequests" style="display:none"><h1>Solicitações</h1><input class="input" id="adminRequestSearch" type="search" placeholder="🔎 Buscar por protocolo, endereço ou categoria..." oninput="filterAdminRequests()"><div class="filters"><select class="filter" id="adminCategoryFilter" onchange="filterAdminRequests()"><option value="">Todas as categorias</option><option>Buraco</option><option>Iluminação</option><option>Lixo</option><option>Poda</option></select><select class="filter" id="adminStatusFilter" onchange="filterAdminRequests()"><option value="">Todos os status</option><option>Em análise</option><option>Aberta</option><option>Em atendimento</option><option>Resolvida</option></select><input class="filter" id="adminLocationFilter" placeholder="Filtrar localização" oninput="filterAdminRequests()"><select class="filter" id="adminPriorityFilter" onchange="filterAdminRequests()"><option value="">Todas as prioridades</option><option>Urgente</option><option>Alta</option><option>Média</option><option>Baixa</option></select></div><div class="table"><div class="tr head"><span>ID</span><span>Categoria</span><span>Localização</span><span>Status</span><span>Ação</span></div><div id="adminRequestRows"></div></div></div>
 <div id="adDetail" style="display:none"><button class="back" onclick="adminSection('requests')">← Voltar</button><h1 id="detailTitle">Detalhes da solicitação</h1><div class="card"><div id="detailSummary"></div><div class="field"><label for="detailCategory">Categoria</label><select id="detailCategory"><option>Buraco</option><option>Iluminação</option><option>Lixo</option><option>Poda</option><option>Sinalização</option><option>Acessibilidade</option></select></div><div class="field"><label for="detailStatus">Status</label><select id="detailStatus"><option>Em análise</option><option>Aberta</option><option>Em atendimento</option><option>Resolvida</option></select></div><div class="field"><label for="detailPriority">Prioridade</label><select id="detailPriority"><option>Urgente</option><option>Alta</option><option>Média</option><option>Baixa</option></select></div><div class="field"><label for="detailTeam">Equipe responsável</label><select id="detailTeam"><option>Não definida</option><option>Manutenção</option><option>Iluminação</option><option>Limpeza</option><option>Poda</option><option>Sinalização</option><option>Acessibilidade</option></select></div><div class="field"><label for="detailNotes">Observações do atendimento</label><textarea id="detailNotes" placeholder="Digite observações ou instruções para a equipe..."></textarea></div><div class="sei"><b>🔗 Integração SEI (demonstrativa)</b><br><small id="detailSeiInfo">Processo administrativo demonstrativo</small><br><br>Encaminhamento: <b id="detailSeiTeam">Aguardando classificação</b></div><button class="btn green" onclick="saveAdminRequest()">Salvar alterações do atendimento</button></div></div>
-<div id="adMap" style="display:none"><h1>Mapa ilustrativo de ocorrências</h1><div class="map" style="height:560px"><button class="pin p1" type="button" aria-label="Buraco na via" data-title="Buraco na via" data-info="Rua das Flores • Em análise">📍</button><button class="pin p2" type="button" aria-label="Lixo acumulado" data-title="Lixo acumulado" data-info="Avenida Central • Aberta">📍</button><button class="pin p3" type="button" aria-label="Poda de árvore" data-title="Poda de árvore" data-info="Praça do Sol • Resolvida">📍</button></div></div>
+<div id="adMap" style="display:none"><h1>Mapa de ocorrências</h1><div id="mapa-admin" class="mapa-leaflet huge"></div></div>
 <div id="adTeams" style="display:none"><h1>Equipes</h1><div id="teamList"></div></div>
 <div id="adReports" style="display:none">
   <div class="row" style="align-items:start;flex-wrap:wrap"><div><h1 style="margin-bottom:6px">Relatórios</h1><p class="muted" style="margin-top:0">Indicadores para apoiar o planejamento dos serviços urbanos.</p></div><span class="status blue">Dados do banco local</span></div>
@@ -176,7 +191,7 @@ button{font:inherit;cursor:pointer;border:0}.app{min-height:100vh}
 <div id="toast" class="toast"></div>
 </div>
 <script>
-const pages=['a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','a11'];
+const pages=['a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','a11','a12'];
 const $=id=>document.getElementById(id);
 let currentUser=null, token=null, siteRequests=[], visitorRequests=[], categories=[], departments=[], selectedAppCategory='', lastAppRequest=null, selectedAdminProtocol=null, currentAppProtocol=null, listMode='all';
 let sessionVersion=0;
@@ -194,12 +209,12 @@ async function api(path,{method='GET',data,auth=true}={}){
  return payload;
 }
 async function run(fn){try{await fn();}catch(e){toast(e.message||'Não foi possível conectar à API.');}}
-function clearSession(){sessionVersion++;token=null;currentUser=null;siteRequests=[];visitorRequests=[];lastAppRequest=null;selectedAdminProtocol=null;currentAppProtocol=null;$('trackingResult').style.display='none';$('trackingResult').innerHTML='';$('detailSummary').innerHTML='';$('appTrackingDetail').innerHTML='';$('trackingProtocol').value='';refreshProfiles();renderLists();}
+function clearSession(){resetMapaSelecao('app');resetMapaSelecao('site');sessionVersion++;token=null;currentUser=null;siteRequests=[];visitorRequests=[];lastAppRequest=null;selectedAdminProtocol=null;currentAppProtocol=null;$('trackingResult').style.display='none';$('trackingResult').innerHTML='';$('detailSummary').innerHTML='';$('appTrackingDetail').innerHTML='';$('trackingProtocol').value='';refreshProfiles();renderLists();}
 function refreshProfiles(){const n=currentUser?.nome||'Visitante',e=currentUser?.email||'Sem conta conectada';$('appGreeting').textContent='Olá, '+n.split(' ')[0]+' 👋';$('appProfileName').textContent=n;$('appProfileEmail').textContent=e;$('appProfileInfo').textContent=currentUser?'Nome: '+n+' • E-mail: '+e:'Você está usando o app como visitante';$('siteProfileName').textContent=n;$('siteProfileEmail').textContent=e;$('siteProfileHint').textContent=currentUser?'Conta conectada • '+currentUser.perfil:'Entre ou crie uma conta para acompanhar suas solicitações.';$('siteLogoutBtn').style.display=currentUser?'block':'none';$('siteLoginOption').style.display=currentUser?'none':'block';$('siteRegisterOption').style.display=currentUser?'none':'block';}
-function activateMode(mode){['app','site','admin'].forEach(x=>$(x).classList.toggle('active',x===mode));['App','Site','Admin'].forEach(x=>$('m'+x).classList.toggle('active',x.toLowerCase()===mode));}
-function go(id){pages.forEach(x=>$(x).style.display=x===id?'block':'none');if(id==='a4'||id==='a10')refreshProfiles();if(id==='a7')refreshAppRequests();if(id==='a8')refreshCurrentAppTracking();if(id==='a11')refreshAppRequests();}
+function activateMode(mode){['app','site','admin'].forEach(x=>$(x).classList.toggle('active',x===mode));['App','Site','Admin'].forEach(x=>$('m'+x).classList.toggle('active',x.toLowerCase()===mode));invalidateMaps();}
+function go(id){pages.forEach(x=>$(x).style.display=x===id?'block':'none');if(id==='a4'||id==='a10')refreshProfiles();if(id==='a7')refreshAppRequests();if(id==='a8')refreshCurrentAppTracking();if(id==='a11')refreshAppRequests();invalidateMaps();}
 function showMode(mode){if(mode==='admin'&&!staff()){activateMode('site');siteSection('login');toast('Entre com uma conta de gestor ou servidor.');return;}activateMode(mode);if(mode==='admin')adminSection('dash');else {refreshProfiles();refreshVisible();}}
-function siteSection(s){const sections=['siteHome','siteAbout','siteMap','siteLogin','siteRequest','siteRequestSuccess','siteTracking','siteProfile','siteRegister','siteEditProfile','siteMyRequests','siteNotifications','sitePreferences'];sections.forEach(x=>$(x).style.display='none');$('site'+s.charAt(0).toUpperCase()+s.slice(1)).style.display='block';if(s==='profile')refreshProfiles();if(s==='editProfile'){if(!currentUser){siteSection('login');return;}$('editProfileName').value=currentUser.nome;$('editProfileEmail').value=currentUser.email;}if(s==='myRequests')refreshSiteRequests();if(s==='tracking'&&$('trackingProtocol').value.trim())refreshVisible();if(s==='notifications')run(async()=>{await refreshData();renderNotifications();});}
+function siteSection(s){const sections=['siteHome','siteAbout','siteMap','siteLogin','siteRequest','siteRequestSuccess','siteTracking','siteProfile','siteRegister','siteEditProfile','siteMyRequests','siteNotifications','sitePreferences'];sections.forEach(x=>$(x).style.display='none');$('site'+s.charAt(0).toUpperCase()+s.slice(1)).style.display='block';if(s==='profile')refreshProfiles();if(s==='editProfile'){if(!currentUser){siteSection('login');return;}$('editProfileName').value=currentUser.nome;$('editProfileEmail').value=currentUser.email;}if(s==='myRequests')refreshSiteRequests();if(s==='map'||s==='home')run(refreshData);if(s==='tracking'&&$('trackingProtocol').value.trim())refreshVisible();if(s==='notifications')run(async()=>{await refreshData();renderNotifications();});invalidateMaps();}
 function continueAsVisitor(){clearSession();go('a4');}
 function logoutUser(){clearSession();activateMode('site');siteSection('profile');toast('Você saiu da conta.');}
 function logoutApp(){clearSession();activateMode('app');go('a1');toast('Você saiu da conta.');}
@@ -212,26 +227,26 @@ function registerApp(e){return handleRegister(e,'app');}function registerSite(e)
 function saveSiteProfile(event){event.preventDefault();return formBusy(event.target,async()=>{if(!currentUser)throw new Error('Entre na sua conta.');currentUser=await api('/usuarios/'+currentUser.id,{method:'PUT',data:{nome:$('editProfileName').value,email:$('editProfileEmail').value}});refreshProfiles();siteSection('profile');toast('Perfil atualizado!');});}
 function setOptions(id,values,placeholder){const el=$(id);if(!el)return;const before=el.value;el.replaceChildren();if(placeholder!==undefined)el.add(new Option(placeholder,''));values.forEach(v=>el.add(new Option(v.nome,v.nome)));if([...el.options].some(o=>o.value===before))el.value=before;}
 async function loadCatalog(){[categories,departments]=await Promise.all([api('/categorias',{auth:false}),api('/secretarias',{auth:false})]);setOptions('requestCategory',categories,'Selecione uma categoria');for(const id of ['appCategoryFilter','adminCategoryFilter'])setOptions(id,categories,'Todas as categorias');setOptions('detailCategory',categories);setOptions('detailTeam',departments);}
-function adapt(r){return {id:r.id,protocol:r.protocolo,category:r.categoria,address:r.endereco,description:r.descricao,status:r.status,priority:r.prioridade,team:r.secretaria,notes:r.observacoes,createdAt:r.criado_em,source:r.origem,ownerId:r.usuario_id,categoryId:r.categoria_id};}
+function adapt(r){return {id:r.id,protocol:r.protocolo,category:r.categoria,address:r.endereco,description:r.descricao,status:r.status,priority:r.prioridade,team:r.secretaria,notes:r.observacoes,createdAt:r.criado_em,source:r.origem,ownerId:r.usuario_id,publicarMapa:!!r.publicar_mapa,categoryId:r.categoria_id,latitude:r.latitude,longitude:r.longitude};}
 let latestRefresh=0;
 async function refreshData(){const version=sessionVersion,seq=++latestRefresh;if(currentUser){const rows=(await api('/ocorrencias')).map(adapt);if(version!==sessionVersion||seq!==latestRefresh)return;siteRequests=rows;}else {for(const r of [...visitorRequests]){try{const p=await api('/ocorrencias/protocolo/'+encodeURIComponent(r.protocol),{auth:false});if(version!==sessionVersion||seq!==latestRefresh)return;r.status=p.status;r.category=p.categoria;}catch(e){if(version!==sessionVersion||seq!==latestRefresh)return;if(e.message.includes('não encontrado'))r.status='Não encontrada';else throw e;}}if(version!==sessionVersion||seq!==latestRefresh)return;siteRequests=[];}renderLists();}
 function ownRequests(){return currentUser?siteRequests.filter(r=>r.ownerId===currentUser.id):visitorRequests;}
 function startSiteRequest(category=''){siteSection('request');$('requestCategory').value=category;}
 function selectAppCategory(category){selectedAppCategory=category;$('appSelectedCategory').textContent='Categoria selecionada: '+category;go('a6');}
 function useDemoLocation(){$('appRequestAddress').value='Rua das Flores, próximo ao nº 123';toast('Endereço de exemplo preenchido.');}
-async function createRequest(category,endereco,descricao,origem){if(!categories.length)await loadCatalog();const c=categories.find(x=>x.nome===category);if(!c)throw new Error('Selecione uma categoria válida.');const r=adapt(await api('/ocorrencias',{method:'POST',data:{categoria_id:c.id,endereco:endereco.trim(),descricao:descricao.trim(),origem}}));if(currentUser)siteRequests.unshift(r);else visitorRequests.unshift(r);lastAppRequest=r;currentAppProtocol=r.protocol;renderLists();return r;}
+async function createRequest(category,endereco,descricao,origem,lat,lng){if(!categories.length)await loadCatalog();const c=categories.find(x=>x.nome===category);if(!c)throw new Error('Selecione uma categoria válida.');const data={categoria_id:c.id,endereco:endereco.trim(),descricao:descricao.trim(),origem};if(lat!=null&&lng!=null&&!isNaN(lat)&&!isNaN(lng)){data.latitude=lat;data.longitude=lng;}const r=adapt(await api('/ocorrencias',{method:'POST',data}));if(currentUser)siteRequests.unshift(r);else visitorRequests.unshift(r);lastAppRequest=r;currentAppProtocol=r.protocol;renderLists();return r;}
 function validateRequestPhoto(file){if(!file)return;if(!token)throw new Error('Entre na sua conta para enviar uma foto.');if(!file.size||file.size>5*1024*1024)throw new Error('Selecione uma imagem de até 5 MB.');}
 async function attachOptionalPhoto(r,file){if(!file)return 'Ocorrência gravada no banco!';try{await uploadRequestPhoto(r.id,file);return 'Ocorrência e foto enviadas!';}catch(e){return 'Ocorrência registrada. Não foi possível confirmar o envio da foto. Não registre novamente. Confira o protocolo.';}}
 async function uploadRequestPhoto(occurrenceId, file) { if (!token) {  throw new Error('Entre na sua conta para enviar uma foto.');}const formData = new FormData();formData.append('foto', file);const response = await fetch(`/api/ocorrencias/${occurrenceId}/foto`, { method: 'POST',headers: { Authorization: 'Bearer ' + token },body: formData}); const payload = await response.json().catch(() => null);if (!response.ok) {throw new Error( payload?.message || payload?.msg || 'Não foi possível enviar a foto.' );}return payload;}
-function submitSiteRequest(event){event.preventDefault();return formBusy(event.target,async()=>{const file=$('requestPhoto').files[0];validateRequestPhoto(file);const r=await createRequest($('requestCategory').value,$('requestAddress').value,$('requestDescription').value,'Site');const result=await attachOptionalPhoto(r,file);$('siteSuccessProtocol').textContent='Protocolo #'+r.protocol;$('siteSuccessCategory').textContent='Categoria: '+r.category;$('siteSuccessAddress').textContent='Localização: '+r.address;$('siteRequestSuccess').querySelector('.status').textContent=r.status;event.target.reset();siteSection('requestSuccess');showPhotoResult($('siteRequestSuccess'),result);toast(result);});}
+function submitSiteRequest(event){event.preventDefault();return formBusy(event.target,async()=>{const file=$('requestPhoto').files[0];validateRequestPhoto(file);const r=await createRequest($('requestCategory').value,$('requestAddress').value,$('requestDescription').value,'Site',parseFloat($('siteLat').value),parseFloat($('siteLng').value));const result=await attachOptionalPhoto(r,file);$('siteSuccessProtocol').textContent='Protocolo #'+r.protocol;$('siteSuccessCategory').textContent='Categoria: '+r.category;$('siteSuccessAddress').textContent='Localização: '+r.address;$('siteRequestSuccess').querySelector('.status').textContent=r.status;event.target.reset();resetMapaSelecao('site');siteSection('requestSuccess');showPhotoResult($('siteRequestSuccess'),result);toast(result);});}
 let appSubmitting=false;
-function submitAppRequest() {if (appSubmitting) return; appSubmitting = true; return run(async () => { const file = $('appRequestPhoto').files[0];validateRequestPhoto(file); const r = await createRequest( selectedAppCategory, $('appRequestAddress').value, $('appRequestDescription').value, 'App' );
-const result=await attachOptionalPhoto(r,file); $('a9').querySelector('.card').innerHTML = '<b>Protocolo #' + esc(r.protocol) + '</b>' +'<p>' + esc(r.category) + '</p>' + '<p>' + esc(r.address) + '</p>' + '<span class="status">' + esc(r.status) + '</span>';for (const id of ['appRequestAddress','appRequestDescription','appRequestPhoto']) {$(id).value = '';}go('a9');showPhotoResult($('a9'),result);toast(result);}).finally(() => {appSubmitting = false; });}
+function submitAppRequest() {if (appSubmitting) return; appSubmitting = true; return run(async () => { const file = $('appRequestPhoto').files[0];validateRequestPhoto(file); const r = await createRequest( selectedAppCategory, $('appRequestAddress').value, $('appRequestDescription').value, 'App',parseFloat($('appLat').value),parseFloat($('appLng').value) );
+const result=await attachOptionalPhoto(r,file); $('a9').querySelector('.card').innerHTML = '<b>Protocolo #' + esc(r.protocol) + '</b>' +'<p>' + esc(r.category) + '</p>' + '<p>' + esc(r.address) + '</p>' + '<span class="status">' + esc(r.status) + '</span>';for (const id of ['appRequestAddress','appRequestDescription','appRequestPhoto']) {$(id).value = '';}resetMapaSelecao('app');go('a9');showPhotoResult($('a9'),result);toast(result);}).finally(() => {appSubmitting = false; });}
 function showPhotoResult(container,message){let note=container.querySelector('[data-photo-result]');if(!note){note=document.createElement('p');note.dataset.photoResult='1';note.className='helper';note.setAttribute('role','status');container.querySelector('.card')?.appendChild(note);}note.textContent=message;}
-function cancelSiteRequest(){$('requestPhoto').value=''; siteSection('home');}
+function cancelSiteRequest(){$('requestPhoto').value=''; resetMapaSelecao('site');siteSection('home');}
 function requestStatusClass(s){return s==='Resolvida'?'green':s==='Em atendimento'?'blue':'';}
 function renderCards(box,list,app){box.replaceChildren();if(!list.length){box.textContent='Nenhuma solicitação encontrada. Visitantes podem consultar pelo protocolo.';return;}for(const r of list){const card=document.createElement('div');card.className='card';card.innerHTML=`<div class="row"><b>${esc(r.category)}</b><span class="status ${requestStatusClass(r.status)}">${esc(r.status)}</span></div><p style="overflow-wrap:anywhere">#${esc(r.protocol)}</p><p>${esc(r.address)}</p>`;const b=document.createElement('button');b.className='btn alt';b.textContent='Ver acompanhamento';b.onclick=()=>{if(app)openAppTracking(r.protocol);else{$('trackingProtocol').value=r.protocol;siteSection('tracking');trackSiteRequest();}};card.appendChild(b);box.appendChild(card);}}
-function renderAppRequests(){let list=ownRequests();const cat=$('appCategoryFilter').value,status=$('appStatusFilter').value,loc=$('appLocationFilter').value.toLowerCase(),priority=$('appPriorityFilter').value;list=list.filter(r=>(listMode!=='open'||r.status!=='Resolvida')&&(!cat||r.category===cat)&&(!status||r.status===status)&&(!loc||r.address.toLowerCase().includes(loc))&&(!priority||r.priority===priority));renderCards($('appRequestsList'),list,true);}
+function renderAppRequests(){let list=ownRequests();const cat=$('appCategoryFilter').value,status=$('appStatusFilter').value,loc=$('appLocationFilter').value.toLowerCase(),priority=$('appPriorityFilter').value;list=list.filter(r=>(listMode==='open'?r.status!=='Resolvida':listMode==='done'?r.status==='Resolvida':true)&&(!cat||r.category===cat)&&(!status||r.status===status)&&(!loc||r.address.toLowerCase().includes(loc))&&(!priority||r.priority===priority));renderCards($('appRequestsList'),list,true);}
 function filterAppRequests(mode){listMode=mode;renderAppRequests();}
 function renderSiteRequests(){renderCards($('siteMyRequestsList'),ownRequests(),false);}
 function refreshAppRequests(show=false){return run(async()=>{await refreshData();if(show)toast('Lista atualizada.');});}
@@ -262,24 +277,143 @@ let appTrackingSequence=0;
 function refreshCurrentAppTracking(show=false){return run(async()=>{const box=$('appTrackingDetail'),protocol=currentAppProtocol||lastAppRequest?.protocol,version=sessionVersion,seq=++appTrackingSequence;const valid=()=>version===sessionVersion&&seq===appTrackingSequence&&(currentAppProtocol||lastAppRequest?.protocol)===protocol;box.textContent='Consultando...';try{const data=await tracking(protocol);if(valid()){box.innerHTML=trackHtml(data);showRequestPhoto(box,data.id);if(show)toast('Acompanhamento atualizado.');}}catch(e){if(valid()){box.textContent=e.message;throw e;}}});}
 function renderAdminRequests(){for(const [id,recent] of [['adminRequestRows',false],['adminRecentRows',true]]){const box=$(id);box.replaceChildren();if(!staff())continue;let list=siteRequests;if(recent)list=list.slice(0,5);else{const query=$('adminRequestSearch').value.toLowerCase(),cat=$('adminCategoryFilter').value,status=$('adminStatusFilter').value,loc=$('adminLocationFilter').value.toLowerCase(),priority=$('adminPriorityFilter').value;list=list.filter(r=>(!query||[r.protocol,r.category,r.address].some(x=>x.toLowerCase().includes(query)))&&(!cat||r.category===cat)&&(!status||r.status===status)&&(!loc||r.address.toLowerCase().includes(loc))&&(!priority||r.priority===priority));}for(const r of list){const row=document.createElement('div');row.className='tr';row.innerHTML=`<span title="${esc(r.protocol)}">#${esc(r.protocol.slice(0,8))}…</span><span>${esc(r.category)}</span><span>${esc(r.address)}</span><span class="status ${requestStatusClass(r.status)}">${esc(r.status)}</span>`;const b=document.createElement('button');b.textContent='Ver';b.onclick=()=>openAdminRequest(r.protocol);row.appendChild(b);box.appendChild(row);}if(!list.length){const empty=document.createElement('div');empty.style.padding='14px';empty.className='muted';empty.textContent='Nenhuma solicitação encontrada.';box.appendChild(empty);}}}
 function filterAdminRequests(){renderAdminRequests();}
-function renderLists(){renderAppRequests();renderSiteRequests();renderNotifications();renderAdminRequests();}
-function adminSection(s){if(!staff()){showMode('admin');return;}['adDash','adRequests','adDetail','adMap','adTeams','adReports'].forEach(x=>$(x).style.display='none');$('ad'+s.charAt(0).toUpperCase()+s.slice(1)).style.display='block';if(s==='dash'||s==='requests'||s==='reports'||s==='teams')run(async()=>{await refreshData();if(s==='dash')await updateDashboard();if(s==='reports')await updateReports();if(s==='teams')renderTeams();});}
+function renderLists(){renderAppRequests();renderSiteRequests();renderNotifications();renderAdminRequests();atualizarMarcadores();}
+function adminSection(s){if(!staff()){showMode('admin');return;}['adDash','adRequests','adDetail','adMap','adTeams','adReports'].forEach(x=>$(x).style.display='none');$('ad'+s.charAt(0).toUpperCase()+s.slice(1)).style.display='block';invalidateMaps();if(s==='map')run(refreshData);if(s==='dash'||s==='requests'||s==='reports'||s==='teams')run(async()=>{await refreshData();if(s==='dash')await updateDashboard();if(s==='reports')await updateReports();if(s==='teams')renderTeams();});}
 function openAdminRequest(protocol){return run(async()=>{const found=siteRequests.find(x=>x.protocol===protocol);if(!staff()||!found)throw new Error('Solicitação indisponível.');await loadCatalog();const r=adapt(await api('/ocorrencias/'+found.id));selectedAdminProtocol=r.protocol;adminSection('detail');$('detailTitle').textContent='Solicitação #'+r.protocol;$('detailSummary').innerHTML=trackHtml(r);showRequestPhoto($('detailSummary'),r.id);$('detailCategory').value=r.category;$('detailStatus').value=r.status;$('detailPriority').value=r.priority;$('detailTeam').value=r.team||'';$('detailNotes').value=r.notes||'';$('detailSeiInfo').textContent='Integração oficial não implementada';$('detailSeiTeam').textContent=r.team||'Não definida';});}
 function saveAdminRequest(){return run(async()=>{const r=siteRequests.find(x=>x.protocol===selectedAdminProtocol);if(!staff()||!r)throw new Error('Selecione uma solicitação.');const cat=categories.find(c=>c.nome===$('detailCategory').value),team=departments.find(t=>t.nome===$('detailTeam').value);if(!cat||!team)throw new Error('Selecione categoria e equipe.');await api('/ocorrencias/'+r.id+'/status',{method:'PATCH',data:{status:$('detailStatus').value,prioridade:$('detailPriority').value,categoria_id:cat.id,secretaria_id:team.id,observacoes:$('detailNotes').value.trim()||null}});await refreshData();await openAdminRequest(r.protocol);toast('Atendimento atualizado no banco!');});}
 function savePreferences(){document.body.classList.toggle('large-text',$('largeTextPref').checked);document.body.classList.toggle('high-contrast',$('highContrastPref').checked);document.body.classList.toggle('reduce-motion',$('reduceMotionPref').checked);toast('Preferências aplicadas.');}
 const visible=id=>$(id).getClientRects().length>0;
 let autoRefreshing=false;
-async function refreshVisible(){if(document.hidden||autoRefreshing)return;autoRefreshing=true;try{if(visible('a7')||visible('siteMyRequests')||visible('a11')||visible('siteNotifications')){await refreshData();}else if(visible('a8')&&(currentAppProtocol||lastAppRequest?.protocol)){const version=sessionVersion,protocol=currentAppProtocol||lastAppRequest?.protocol,seq=++appTrackingSequence;const data=await tracking(protocol);if(version===sessionVersion&&seq===appTrackingSequence&&visible('a8')&&(currentAppProtocol||lastAppRequest?.protocol)===protocol){$('appTrackingDetail').innerHTML=trackHtml(data);showRequestPhoto($('appTrackingDetail'),data.id);}}else if(visible('siteTracking')&&visible('trackingResult')&&document.activeElement!==$('trackingProtocol')){const protocol=$('trackingProtocol').value.trim().replace(/^#/,''),version=sessionVersion,seq=++trackingSequence;if(protocol){const data=await tracking(protocol);if(version===sessionVersion&&seq===trackingSequence&&visible('siteTracking')&&$('trackingProtocol').value.trim().replace(/^#/,'')===protocol){$('trackingResult').innerHTML=trackHtml(data);showRequestPhoto($('trackingResult'),data.id);}}}}catch(e){/* Manual refresh displays any error; background refresh is silent. */}finally{autoRefreshing=false;}}
+async function refreshVisible(){if(document.hidden||autoRefreshing)return;autoRefreshing=true;try{if((visible('site')&&!visible('siteTracking'))||visible('adMap')||visible('a7')||visible('siteMyRequests')||visible('a11')||visible('siteNotifications')){await refreshData();}else if(visible('a8')&&(currentAppProtocol||lastAppRequest?.protocol)){const version=sessionVersion,protocol=currentAppProtocol||lastAppRequest?.protocol,seq=++appTrackingSequence;const data=await tracking(protocol);if(version===sessionVersion&&seq===appTrackingSequence&&visible('a8')&&(currentAppProtocol||lastAppRequest?.protocol)===protocol){$('appTrackingDetail').innerHTML=trackHtml(data);showRequestPhoto($('appTrackingDetail'),data.id);}}else if(visible('siteTracking')&&visible('trackingResult')&&document.activeElement!==$('trackingProtocol')){const protocol=$('trackingProtocol').value.trim().replace(/^#/,''),version=sessionVersion,seq=++trackingSequence;if(protocol){const data=await tracking(protocol);if(version===sessionVersion&&seq===trackingSequence&&visible('siteTracking')&&$('trackingProtocol').value.trim().replace(/^#/,'')===protocol){$('trackingResult').innerHTML=trackHtml(data);showRequestPhoto($('trackingResult'),data.id);}}}}catch(e){/* Manual refresh displays any error; background refresh is silent. */}finally{autoRefreshing=false;}}
 window.addEventListener('focus',refreshVisible);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVisible();});
-document.addEventListener('DOMContentLoaded',()=>{refreshProfiles();renderLists();initInteractiveMaps();run(loadCatalog);setInterval(refreshVisible,10000);});
+document.addEventListener('DOMContentLoaded',()=>{refreshProfiles();renderLists();setTimeout(initLeafletMaps,0);run(loadCatalog);setInterval(refreshVisible,10000);});
 
-function filterMapByAddress(value){document.querySelectorAll('#a4 .map .pin').forEach(pin=>{const hay=(pin.dataset.title+' '+pin.dataset.info).toLowerCase();pin.style.opacity=!value||hay.includes(value.toLowerCase())?'1':'.25';});}
+/* ============================================================
+   MAPA REAL (Leaflet + OpenStreetMap)
+   ============================================================ */
+const CENTRO_VITORIA = [-8.1186, -35.2914];
+const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+window._maps = {};
 
-function initInteractiveMaps(){document.querySelectorAll('.map').forEach((map,index)=>{if(map.dataset.interactiveReady)return;map.dataset.interactiveReady='1';const pins=[...map.querySelectorAll('.pin')];const scene=document.createElement('div');scene.className='map-scene';pins.forEach((pin,i)=>{pin.dataset.title=pin.dataset.title||['Buraco na via','Lixo acumulado','Poda de árvore'][i%3];pin.dataset.info=pin.dataset.info||['Rua das Flores • Em análise','Avenida Central • Aberta','Praça do Sol • Resolvida'][i%3];scene.appendChild(pin);pin.addEventListener('click',e=>{e.stopPropagation();const popup=map.querySelector('.map-popup');popup.innerHTML='<b>'+pin.dataset.title+'</b><span>'+pin.dataset.info+'</span>';popup.style.display='block';});});map.prepend(scene);const controls=document.createElement('div');controls.className='map-controls';controls.innerHTML='<button type="button" aria-label="Aproximar mapa">+</button><button type="button" aria-label="Afastar mapa">−</button><button type="button" aria-label="Recentrar mapa">⌂</button>';map.appendChild(controls);const popup=document.createElement('div');popup.className='map-popup';map.appendChild(popup);const hint=document.createElement('div');hint.className='map-hint';hint.textContent='Arraste • +/− zoom • toque nos pins';map.appendChild(hint);let scale=1,tx=0,ty=0,dragging=false,startX=0,startY=0,baseX=0,baseY=0;const apply=()=>{scene.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')'};const buttons=controls.querySelectorAll('button');buttons[0].addEventListener('click',()=>{scale=Math.min(2.4,scale+.2);apply()});buttons[1].addEventListener('click',()=>{scale=Math.max(.75,scale-.2);apply()});buttons[2].addEventListener('click',()=>{scale=1;tx=0;ty=0;apply();popup.style.display='none'});scene.addEventListener('pointerdown',e=>{if(e.target.closest('.pin'))return;dragging=true;startX=e.clientX;startY=e.clientY;baseX=tx;baseY=ty;scene.setPointerCapture(e.pointerId)});scene.addEventListener('pointermove',e=>{if(!dragging)return;tx=baseX+e.clientX-startX;ty=baseY+e.clientY-startY;apply()});scene.addEventListener('pointerup',()=>dragging=false);scene.addEventListener('pointercancel',()=>dragging=false);map.addEventListener('dblclick',()=>{scale=Math.min(2.4,scale+.25);apply()});});}
+function avisoMapa(el,texto){
+  let aviso=el.parentElement.querySelector('[data-map-notice="'+el.id+'"]');
+  if(!aviso){aviso=document.createElement('p');aviso.dataset.mapNotice=el.id;aviso.className='ux-map-notice';aviso.setAttribute('role','status');el.after(aviso);}
+  aviso.textContent=texto;aviso.hidden=!texto;
+}
+function adicionarCamadaMapa(m,el){
+  const tiles=L.tileLayer(TILE_URL,{maxZoom:19,attribution:TILE_ATTR});
+  tiles.on('tileerror',()=>avisoMapa(el,'Não foi possível carregar parte do mapa. Confira a conexão; o endereço digitado continua válido.'));
+  tiles.on('load',()=>{if(!tiles.getContainer()?.querySelector('img.leaflet-tile:not(.leaflet-tile-loaded)'))avisoMapa(el,'');});
+  tiles.addTo(m);
+}
+function criarMapaBase(id){
+  const el = document.getElementById(id);
+  if(!el || window._maps[id] || !el.getClientRects().length) return window._maps[id];
+  const m = L.map(id, { zoomControl: true }).setView(CENTRO_VITORIA, 14);
+  adicionarCamadaMapa(m,el);
+  m.ocorrenciasLayer = L.layerGroup().addTo(m);
+  window._maps[id] = m;
+  return m;
+}
 
+function criarMapaSelecao(id, latId, lngId){
+  const el = document.getElementById(id);
+  if(!el || window._maps[id] || !el.getClientRects().length) return window._maps[id];
+  const m = L.map(id).setView(CENTRO_VITORIA, 13);
+  adicionarCamadaMapa(m,el);
+  let marcador = null;
+  m.on('click', (e) => {
+    if(marcador) m.removeLayer(marcador);
+    marcador = L.marker(e.latlng).addTo(m);
+    document.getElementById(latId).value = e.latlng.lat.toFixed(6);
+    document.getElementById(lngId).value = e.latlng.lng.toFixed(6);
+    marcador.bindPopup('Local selecionado<br>Lat: '+e.latlng.lat.toFixed(6)+'<br>Lng: '+e.latlng.lng.toFixed(6)).openPopup();
+  });
+  m._definirMarcador = (lat,lng) => {
+    if(marcador) m.removeLayer(marcador);
+    marcador = L.marker([lat,lng]).addTo(m);
+    document.getElementById(latId).value = lat.toFixed(6);
+    document.getElementById(lngId).value = lng.toFixed(6);
+    m.setView([lat,lng], 16);
+    marcador.bindPopup('Local selecionado').openPopup();
+  };
+  m._limpar = () => { if(marcador){ m.removeLayer(marcador); marcador = null; } };
+  window._maps[id] = m;
+  return m;
+}
+
+function initLeafletMaps(){
+  if(!window.L){document.querySelectorAll('.mapa-leaflet').forEach(el=>{el.textContent='Mapa indisponível. Confira a conexão e recarregue a página. Você ainda pode informar o endereço.';el.classList.add('ux-map-unavailable');});return;}
+  criarMapaBase('mapa-app');
+  criarMapaBase('mapa-site-home');
+  criarMapaBase('mapa-site');
+  criarMapaBase('mapa-admin');
+  criarMapaSelecao('mapa-app-select','appLat','appLng');
+  criarMapaSelecao('mapa-site-select','siteLat','siteLng');
+  atualizarMarcadores();
+}
+
+function atualizarMarcadores(){
+  if(window.zuMapNav)window.zuMapNav.render();
+}
+function invalidateMaps(){
+  setTimeout(()=>{
+    initLeafletMaps();
+    Object.values(window._maps||{}).forEach(m=>{
+      if(m.getContainer().getClientRects().length){m.invalidateSize({pan:true,animate:false});window.zuMapNav?.ready(m);}
+    });
+  },150);
+}
+
+function usarGeolocalizacao(modo){
+  if(!window.L)return toast('Mapa indisponível. Informe o endereço manualmente.');
+  if(!navigator.geolocation) return toast('Seu navegador não suporta geolocalização.');
+  const version=sessionVersion;
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      if(version!==sessionVersion||!visible(modo==='app'?'a6':'siteRequest'))return;
+      const lat = pos.coords.latitude, lng = pos.coords.longitude;
+      const idMapa = modo === 'app' ? 'mapa-app-select' : 'mapa-site-select';
+      const m = window._maps[idMapa];
+      if(m && m._definirMarcador){ m._definirMarcador(lat,lng); toast('Localização capturada!'); }
+      else toast('Mapa de seleção não está pronto.');
+    },
+    (err) => {
+      let msg = 'Não foi possível obter sua localização.';
+      if(err.code === err.PERMISSION_DENIED) msg = 'Permissão de localização negada.';
+      else if(err.code === err.POSITION_UNAVAILABLE) msg = 'Localização indisponível.';
+      else if(err.code === err.TIMEOUT) msg = 'Tempo esgotado ao buscar localização.';
+      toast(msg);
+    },
+    {enableHighAccuracy:true, timeout:10000, maximumAge:0}
+  );
+}
+
+function resetMapaSelecao(modo){
+  const idMapa = modo === 'app' ? 'mapa-app-select' : 'mapa-site-select';
+  for(const sufixo of ['Lat','Lng']){const input=$(modo+sufixo);if(input)input.value='';}
+  const m = window._maps[idMapa];
+  if(m && m._limpar) m._limpar();
+}
+
+function filterMapByAddress(value){
+  const m = window._maps['mapa-app'];
+  if(!m || !m.ocorrenciasLayer) return;
+  m.ocorrenciasLayer.eachLayer((layer) => {
+    const match=!value||layer._enderecoBusca.includes(value.toLowerCase());
+    layer.setStyle({opacity:match?1:0.2,fillOpacity:match?1:0.12});
+  });
+}
+
+/* Mantém função antiga como no-op para compatibilidade */
+function initInteractiveMaps(){ /* substituída por initLeafletMaps */ }
 </script>
-<script id="zeladoria-ux-js" src="/static/zeladoria-ux.js?v=1"></script>
+<script id="zeladoria-ux-js" src="/static/zeladoria-ux.js?v=7"></script>
 <script src="/static/dashboard-reports.js?v=2"></script>
+<script src="/static/zeladoria-map-nav.js?v=6"></script>
+<link rel="stylesheet" href="/static/zeladoria-app-polish.css?v=2">
+<link rel="stylesheet" href="/static/zeladoria-web-polish.css?v=2">
 </body>
 </html>

@@ -77,6 +77,38 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(set(t.json),{'protocolo','status','categoria','criado_em'})
         self.assertEqual(self.c.get('/api/dashboard',headers=citizen).status_code,403)
 
+    def test_mapa_publico_compartilhamento_e_privacidade(self):
+        owner=self.register('mapa@example.com')
+        other=self.register('mapa_outro@example.com')
+        g=self.login('gestor@example.com')
+        data={'descricao':'Descrição privada','endereco':'Endereço privado','categoria_id':1,'latitude':-8.062927,'longitude':-34.873041}
+        r=self.c.post('/api/ocorrencias',json=data,headers=owner)
+        self.assertEqual(r.status_code,201,r.get_data(as_text=True))
+        self.assertFalse(r.json['publicar_mapa'])
+        url=f"/api/ocorrencias/{r.json['id']}/mapa-publico"
+        public='/api/ocorrencias/mapa-publico'
+        self.assertEqual(self.c.get(public).json,[])
+        for h in (other,g):
+            self.assertEqual(self.c.patch(url,json={'publicar':True},headers=h).status_code,403)
+        self.assertEqual(self.c.patch(url,json={'publicar':True}).status_code,401)
+        self.assertEqual(self.c.patch(url,json={'publicar':'true'},headers=owner).status_code,400)
+        self.assertEqual(self.c.patch(url,json={'publicar':True},headers=owner).status_code,200)
+        self.assertEqual(self.c.get(public,headers=owner).json,[])
+        points=self.c.get(public,headers=other).json
+        self.assertEqual(points,[{'latitude':-8.06,'longitude':-34.87,'status':'Aberta','categoria':'Teste','quantidade':1}])
+        self.assertEqual(self.c.get(public).json,points)
+        self.assertEqual(self.c.get('/api/ocorrencias',headers=other).json,[])
+        self.assertEqual(self.c.patch(f"/api/ocorrencias/{r.json['id']}/status",json={'status':'Resolvida'},headers=g).status_code,200)
+        self.assertEqual(self.c.get(public).json[0]['status'],'Resolvida')
+        self.assertEqual(self.c.patch(url,json={'publicar':False},headers=owner).status_code,200)
+        self.assertEqual(self.c.get(public).json,[])
+
+    def test_busca_endereco_sem_chave(self):
+        from unittest.mock import patch
+        with patch.dict(os.environ, {'GEOAPIFY_API_KEY':''}):
+            self.assertEqual(self.c.get('/api/mapa/buscar-endereco?q=ab').status_code,400)
+            self.assertEqual(self.c.get('/api/mapa/buscar-endereco?q=Rua+Teste').status_code,503)
+
     def test_dashboard_indicadores_e_filtros(self):
         gestor=self.login('gestor@example.com')
         citizen=self.register('cidadao_dash@example.com')

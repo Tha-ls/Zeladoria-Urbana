@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from uuid import uuid4
-from sqlalchemy import String, Text, ForeignKey, DateTime, Float, CheckConstraint
+from sqlalchemy import String, Text, ForeignKey, DateTime, Float, Boolean, CheckConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database.connection import Base
 from models.usuario import Usuario
@@ -23,6 +23,7 @@ class Ocorrencia(Base):
     bairro: Mapped[str | None] = mapped_column(String(100))
     latitude: Mapped[float | None] = mapped_column(Float)
     longitude: Mapped[float | None] = mapped_column(Float)
+    publicar_mapa: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)
     status: Mapped[str] = mapped_column(String(30), default="Aberta", index=True)
     prioridade: Mapped[str] = mapped_column(String(20), default="Média")
     origem: Mapped[str] = mapped_column(String(10), default="API")

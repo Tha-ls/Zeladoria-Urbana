@@ -5,7 +5,7 @@ def user_json(u):
 
 def request_json(r):
     return dict(id=r.id, protocolo=r.protocolo, descricao=r.descricao, endereco=r.endereco,
-                bairro=r.bairro, latitude=r.latitude, longitude=r.longitude, status=r.status,
+                bairro=r.bairro, latitude=r.latitude, longitude=r.longitude, status=r.status, publicar_mapa=r.publicar_mapa,
                 prioridade=r.prioridade, origem=r.origem, observacoes=r.observacoes,
                 criado_em=r.criado_em.isoformat()+'Z', usuario_id=r.usuario_id,
                 categoria_id=r.categoria_id, categoria=r.categoria.nome,

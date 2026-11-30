@@ -1,0 +1,22 @@
+.mapnav-tools{display:grid;gap:8px;margin:10px 0 12px;color:#17365b;min-width:0}
+.mapnav-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.mapnav-filters label{display:grid;gap:4px;font-size:12px;font-weight:700;min-width:0}
+.mapnav-tools select,.mapnav-tools input{width:100%;min-width:0;padding:9px 10px;margin:0;border:1px solid #d5e0eb;border-radius:9px;background:#f7f9fc;font:inherit;color:inherit;font-size:13px}
+.mapnav-search{display:flex;gap:8px;align-items:center;margin:0}.mapnav-search input{flex:1;min-width:0}
+.mapnav-actions,.mapnav-results{display:flex;flex-wrap:wrap;gap:6px}.mapnav-results{flex-direction:column}.mapnav-results:empty{display:none}
+.mapnav-button{font-size:12px!important;line-height:1.35;padding:9px 11px!important;min-height:36px;border:1px solid #d9e4ed!important;background:#eaf1f7!important;color:#17365b!important;border-radius:9px!important;font-weight:650;text-align:center;width:auto!important;margin:0!important}
+.mapnav-button:hover{background:#dce8f3!important}.mapnav-button:disabled{opacity:.55;cursor:wait}.mapnav-button:focus-visible{outline:2px solid #2474b5;outline-offset:2px}
+.mapnav-note{font-size:11px;color:#526579;line-height:1.45;margin:0;overflow-wrap:anywhere}.mapnav-note:empty{display:none}
+.leaflet-popup-content .mapnav-button{margin-top:8px!important;display:block;max-width:100%}
+
+.mapnav-empty{background:#f0f5fa;border:1px solid #d5e0eb;border-radius:9px;padding:9px 11px;color:#17365b;font-weight:600;font-size:12px}
+
+/* Uma única faixa de feedback, sem repetir explicações abaixo do mapa. */
+.mapnav-tools{gap:7px;margin:8px 0 9px}
+.mapnav-tools .mapnav-note{font-size:12px;min-height:17px;padding:0;margin:0;border:0;background:transparent;color:#526579;font-weight:500}
+.mapnav-tools .mapnav-empty{color:#526579;font-weight:500}
+.mapnav-help{margin-top:6px;color:#526579;font-size:11px;line-height:1.45}
+.mapnav-help summary{cursor:pointer;width:fit-content;color:#24547b;font-weight:600}
+.mapnav-help summary:focus-visible{outline:2px solid #2474b5;outline-offset:3px}
+.mapnav-help p{margin:6px 0 0;font-size:11px;line-height:1.45}
+.mapnav-compact-frame > p.muted{display:none}
