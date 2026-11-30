@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 from flask import request
 from flask_restx import Namespace, Resource, fields, abort
 from sqlalchemy import select, func
@@ -123,10 +124,50 @@ class Tracking(Resource):
 
 @ocorrencias.route('/dashboard')
 class Dashboard(Resource):
-    @ocorrencias.doc(security='Bearer',responses={200:'OK',401:'Não autenticado',403:'Proibido'})
+    @ocorrencias.doc(
+        security='Bearer',
+        params={
+            'dias': 'Filtrar últimos N dias (7, 30 ou 365)',
+            'status': 'Filtrar por status específico ou grupo (abertas, resolvidas)'
+        },
+        responses={200:'OK',400:'Filtro inválido',401:'Não autenticado',403:'Proibido'}
+    )
     def get(self):
         with SessionLocal() as s:
             actor(s,roles=STAFF)
-            statuses=dict(s.execute(select(Ocorrencia.status,func.count()).group_by(Ocorrencia.status)).all())
-            cats=dict(s.execute(select(Categoria.nome,func.count(Ocorrencia.id)).outerjoin(Ocorrencia,Ocorrencia.categoria_id==Categoria.id).group_by(Categoria.nome)).all())
-            return {'total':sum(statuses.values()),'por_status':{k:statuses.get(k,0) for k in STATUS},'por_categoria':cats}
+            filters=[]
+            dias_raw=request.args.get('dias')
+            if dias_raw not in (None,''):
+                dias=request.args.get('dias',type=int)
+                if dias not in (7,30,365):
+                    abort(400,'Parâmetro dias inválido. Use 7, 30 ou 365.')
+                cutoff=datetime.now(timezone.utc).replace(tzinfo=None)-timedelta(days=dias)
+                filters.append(Ocorrencia.criado_em>=cutoff)
+
+            status_raw=request.args.get('status')
+            if status_raw not in (None,''):
+                if status_raw=='abertas':
+                    filters.append(Ocorrencia.status!='Resolvida')
+                elif status_raw=='resolvidas':
+                    filters.append(Ocorrencia.status=='Resolvida')
+                elif status_raw in STATUS:
+                    filters.append(Ocorrencia.status==status_raw)
+                else:
+                    abort(400,'Parâmetro status inválido.')
+
+            q_status=select(Ocorrencia.status,func.count()).group_by(Ocorrencia.status)
+            if filters:
+                q_status=q_status.where(*filters)
+            statuses=dict(s.execute(q_status).all())
+
+            join_cond=(Ocorrencia.categoria_id==Categoria.id)
+            for cond in filters:
+                join_cond=join_cond & cond
+            q_cats=select(Categoria.nome,func.count(Ocorrencia.id)).outerjoin(Ocorrencia,join_cond).group_by(Categoria.nome).order_by(Categoria.nome)
+            cats=dict(s.execute(q_cats).all())
+
+            return {
+                'total':sum(statuses.values()),
+                'por_status':{k:statuses.get(k,0) for k in STATUS},
+                'por_categoria':cats
+            }
