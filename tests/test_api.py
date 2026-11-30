@@ -119,3 +119,41 @@ class ApiTest(unittest.TestCase):
 
         self.assertEqual(self.c.get('/api/dashboard?dias=99',headers=gestor).status_code,400)
         self.assertEqual(self.c.get('/api/dashboard?status=Inexistente',headers=gestor).status_code,400)
+
+    def test_foto_upload_permissoes_e_exclusao(self):
+        from io import BytesIO
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from PIL import Image
+        from models import Anexo
+        from sqlalchemy import select
+        owner=self.register('foto@example.com')
+        other=self.register('outra_foto@example.com')
+        gestor=self.login('gestor@example.com')
+        r=self.c.post('/api/ocorrencias',json={'descricao':'Foto teste','endereco':'Rua A','categoria_id':1},headers=owner)
+        self.assertEqual(r.status_code,201)
+        base=f"/api/ocorrencias/{r.json['id']}"
+        url=base+'/foto'
+        def imagem():
+            f=BytesIO(); Image.new('RGB',(8,8),'blue').save(f,format='PNG'); f.seek(0)
+            return {'foto':(f,'teste.png')}
+        with TemporaryDirectory() as folder, patch('controllers.ocorrencia_controller.UPLOAD_DIR',Path(folder)):
+            self.assertEqual(self.c.post(url,data=imagem()).status_code,401)
+            self.assertEqual(self.c.post(url,data=imagem(),headers=other).status_code,403)
+            self.assertEqual(self.c.post(url,data={'foto':(BytesIO(b'not image'),'fake.png')},headers=owner).status_code,400)
+            self.assertEqual(self.c.post(url,data={'foto':(BytesIO(b'x'*(5*1024*1024+1)),'large.png')},headers=owner).status_code,400)
+            self.assertEqual(self.c.get(url,headers=owner).status_code,404)
+            self.assertEqual(self.c.post(url,data=imagem(),headers=owner).status_code,201)
+            self.assertEqual(self.c.post(url,data=imagem(),headers=owner).status_code,409)
+            self.assertEqual(self.c.get(url,headers=other).status_code,403)
+            for h in (owner,gestor):
+                response=self.c.get(url,headers=h)
+                self.assertEqual(response.status_code,200)
+                self.assertEqual(response.mimetype,'image/png')
+                response.close()
+            self.assertEqual(len(list(Path(folder).iterdir())),1)
+            self.assertEqual(self.c.delete(base,headers=gestor).status_code,204)
+            self.assertEqual(list(Path(folder).iterdir()),[])
+            with SessionLocal() as session:
+                self.assertIsNone(session.scalar(select(Anexo)))
