@@ -45,7 +45,7 @@ def allowed(s,id):
 def coordinate(d,key,limit):
     v=d.get(key)
     if v is None: return None
-    if type(v) not in (int,float) or not math.isfinite(v) or not -limit<=v<=limit: abort(400,f'{key} inválida.')
+    if type(v) not in (int,float) or not -limit<=v<=limit or not math.isfinite(v): abort(400,f'{key} inválida.')
     return v
 
 def fill(s,r,d):
@@ -162,7 +162,8 @@ class BuscarEndereco(Resource):
         q=request.args.get('q','').strip()
         if not 3<=len(q)<=180: abort(400,'Informe um endereço entre 3 e 180 caracteres.')
         key=os.environ.get('GEOAPIFY_API_KEY','').strip()
-        if not key: abort(503,'Busca de endereços externos ainda não configurada. Use endereços dos seus registros ou navegue pelo mapa.')
+        if not key:
+            return {'message':'Busca de endereços externos ainda não configurada. Use endereços dos seus registros ou navegue pelo mapa.'},503
         if not _geocode_lock.acquire(blocking=False): abort(429,'Aguarde alguns segundos e tente novamente.')
         try:
             if monotonic()-_geocode_last<1.2: abort(429,'Aguarde alguns segundos e tente novamente.')
@@ -171,8 +172,8 @@ class BuscarEndereco(Resource):
             try:
                 with urlopen(url,timeout=6) as response: payload=json.load(response)
                 return [{'latitude':float(r['lat']),'longitude':float(r['lon']),'endereco':str(r['formatted'])} for r in payload.get('results',[])[:5] if 'lat' in r and 'lon' in r and 'formatted' in r]
-            except Exception:
-                abort(503,'Busca externa indisponível. Tente novamente ou navegue pelo mapa.')
+            except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError):
+                return {'message':'Busca externa indisponível. Tente novamente ou navegue pelo mapa.'},503
         finally: _geocode_lock.release()
 
 @ocorrencias.route('/ocorrencias/<int:id>/foto')

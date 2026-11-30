@@ -1,5 +1,8 @@
 import unittest
-from sqlalchemy import create_engine, event, select
+from sqlalchemy import create_engine, event, select, text, inspect
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from migrar_mapa import migrar_mapa
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from database.connection import Base
@@ -31,6 +34,30 @@ class BancoTest(unittest.TestCase):
             self.assertEqual(r.status, "Aberta")
             self.assertIsNotNone(r.protocolo)
             self.assertEqual(s.scalar(select(Historico)).ocorrencia_id, r.id)
+
+    def test_migracao_mapa_preserva_registros(self):
+        # Banco em arquivo, simulando a estrutura anterior à coluna do mapa.
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "legado.db"
+            url = f"sqlite:///{path.as_posix()}"
+            legado = create_engine(url)
+            try:
+                with legado.begin() as conn:
+                    conn.execute(text("CREATE TABLE ocorrencias (id INTEGER PRIMARY KEY, descricao TEXT NOT NULL)"))
+                    conn.execute(text("INSERT INTO ocorrencias (id, descricao) VALUES (1, 'Registro anterior')"))
+                self.assertTrue(migrar_mapa(legado))
+                self.assertFalse(migrar_mapa(legado))
+            finally:
+                legado.dispose()
+
+            reaberto = create_engine(url)
+            try:
+                self.assertIn("publicar_mapa", {c["name"] for c in inspect(reaberto).get_columns("ocorrencias")})
+                with reaberto.connect() as conn:
+                    row = conn.execute(text("SELECT id, descricao, publicar_mapa FROM ocorrencias")).one()
+                    self.assertEqual(tuple(row), (1, "Registro anterior", 0))
+            finally:
+                reaberto.dispose()
 
     def test_chave_estrangeira(self):
         with Session(self.engine) as s:

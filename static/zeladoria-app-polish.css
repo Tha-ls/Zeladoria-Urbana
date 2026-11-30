@@ -31,3 +31,9 @@ body.dark-mode #app .phone{background:#142538;border-color:#385168}body.dark-mod
 #app .app-map-content .ux-legend{gap:6px 10px;margin:9px 0;flex-wrap:wrap}#app .app-map-content .mapnav-help{margin:8px 0 0}
 body.dark-mode #app .app-map-card{background:#1d3248;border-color:var(--line)}body.dark-mode #app .app-map-toggle:hover{background:#29445e}body.dark-mode #app .app-map-card-icon{background:#29445e;color:#dceeff}body.dark-mode #app .app-map-filters{background:#172b40;border-color:var(--line)}
 @media(max-width:380px){#app .app-map-toggle{grid-template-columns:47px minmax(0,1fr) 16px;gap:9px;padding:13px 10px}#app .app-map-card-icon{height:50px}#app .app-map-content{padding-inline:8px}}
+
+/* Contraste dos ícones de Buraco e Acessibilidade no tema escuro.
+   Os blocos permanecem claros; os traços SVG devem ser escuros. */
+body.dark-mode #app .app-category-grid :is(.cat-1,.cat-5) > span {
+  color: #245c91;
+}

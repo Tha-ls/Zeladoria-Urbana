@@ -50,3 +50,26 @@ body.dark-mode:has(#site.active) .ux-dialog{--line:#34465a;--brand:#a5cfff;--nav
 body.dark-mode #site .leaflet-container{color-scheme:light;color:#253548;background:#dce5e8}body.dark-mode #site .leaflet-container :is(.leaflet-control-zoom a,.leaflet-popup-content-wrapper,.leaflet-popup-tip){background:#fff;color:#253548}body.dark-mode #site .leaflet-popup-content :is(strong,b,small){color:#253548}
 body.dark-mode #site{--ux-blue:#92c7fb}body.dark-mode #site .ux-quick-foot,body.dark-mode #site .ux-quick-foot .ux-icon,body.dark-mode #site .web-faq-link{color:#92c7fb}body.dark-mode #site .site-nav .logo{background:#345e85;color:#fff}body.dark-mode #site .site-nav-links button:not(.btn):not(.web-header-icon):not(.active){background:transparent;color:#c7d9e9}body.dark-mode #site .site-nav-links button:not(.btn):not(.web-header-icon):not(.active):hover{background:#29445e;color:#f2f8ff}
 body.dark-mode:has(#site.active,#app.active) .ux-toast{background:#21364a;color:#e4efff;border-color:#47617d}body.dark-mode:has(#site.active,#app.active) .ux-toast.ux-success{background:#173f35;color:#c3f4da;border-color:#39765f}body.dark-mode:has(#site.active,#app.active) .ux-toast.ux-error{background:#482c32;color:#ffd0d0;border-color:#79505a}
+
+/* Retoques finais: contraste de superfícies legadas e equilíbrio do FAQ. */
+body.dark-mode #site .ux-info-card,
+body.dark-mode #app .welcome-info {
+  background: #1d3248;
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+body.dark-mode #site .ux-info-card h3,
+body.dark-mode #app .welcome-title,
+body.dark-mode #app .welcome-steps b { color: var(--navy); }
+body.dark-mode #site .ux-info-card p,
+body.dark-mode #app .welcome-steps small,
+body.dark-mode #app .welcome-info p { color: var(--muted); }
+body.dark-mode #app .welcome-steps span { background: #29445e; color: #dceeff; }
+body.dark-mode #app .bottom button:not(.active) { background: transparent; color: #c7d9e9; }
+body.dark-mode #app .bottom button:not(.active):hover,
+body.dark-mode #app .bottom button:not(.active):focus-visible { background: #29445e; color: #f2f8ff; }
+body.dark-mode #app .bottom button.active { background: #345e85; color: #fff; }
+body.dark-mode #app .bottom button:focus-visible { outline: 2px solid #9ecbff; outline-offset: -2px; }
+/* Quando o número de perguntas é ímpar, a última ocupa toda a linha. */
+#site .web-faq-grid > details:last-child:nth-child(odd) { grid-column: 1 / -1; }

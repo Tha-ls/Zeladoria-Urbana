@@ -410,10 +410,41 @@ function filterMapByAddress(value){
 /* Mantém função antiga como no-op para compatibilidade */
 function initInteractiveMaps(){ /* substituída por initLeafletMaps */ }
 </script>
-<script id="zeladoria-ux-js" src="/static/zeladoria-ux.js?v=7"></script>
+<script id="zeladoria-ux-js" src="/static/zeladoria-ux.js?v=8"></script>
 <script src="/static/dashboard-reports.js?v=2"></script>
 <script src="/static/zeladoria-map-nav.js?v=6"></script>
 <link rel="stylesheet" href="/static/zeladoria-app-polish.css?v=2">
-<link rel="stylesheet" href="/static/zeladoria-web-polish.css?v=2">
+<link rel="stylesheet" href="/static/zeladoria-web-polish.css?v=4">
+<!-- VLibras: integração oficial, uma única instância para App, Site e Gestor. -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script>
+(function () {
+  const host = document.querySelector('[vw]');
+  if (!host || host.dataset.zuVlibras) return;
+  host.dataset.zuVlibras = 'loading';
+  const script = document.createElement('script');
+  script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+  script.async = true;
+  script.onload = function () {
+    try {
+      if (typeof window.VLibras?.Widget !== 'function') throw new Error('Widget indisponível');
+      new window.VLibras.Widget({rootPath: 'https://vlibras.gov.br/app', position: 'L'});
+      host.dataset.zuVlibras = 'ready';
+    } catch (e) {
+      host.dataset.zuVlibras = 'unavailable';
+      host.hidden = true;
+      console.warn('VLibras indisponível; a plataforma continua funcionando.');
+    }
+  };
+  script.onerror = function () {
+    host.dataset.zuVlibras = 'unavailable';
+    host.hidden = true;
+  };
+  document.body.appendChild(script);
+})();
+</script>
 </body>
 </html>

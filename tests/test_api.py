@@ -56,7 +56,7 @@ class ApiTest(unittest.TestCase):
     def test_validacao_coordenadas(self):
         citizen=self.register('geo@example.com')
         data={'descricao':'Teste','endereco':'Rua fictícia','categoria_id':1}
-        for key,value in [('latitude',91),('longitude',-181),('latitude','abc'),('longitude',True)]:
+        for key,value in [('latitude',91),('longitude',-181),('latitude','abc'),('longitude',True),('latitude',10**400)]:
             with self.subTest(key=key,value=value):
                 self.assertEqual(self.c.post('/api/ocorrencias',json={**data,key:value},headers=citizen).status_code,400)
         r=self.c.post('/api/ocorrencias',json={**data,'latitude':-8.1,'longitude':-35.3},headers=citizen)
@@ -107,7 +107,9 @@ class ApiTest(unittest.TestCase):
         from unittest.mock import patch
         with patch.dict(os.environ, {'GEOAPIFY_API_KEY':''}):
             self.assertEqual(self.c.get('/api/mapa/buscar-endereco?q=ab').status_code,400)
-            self.assertEqual(self.c.get('/api/mapa/buscar-endereco?q=Rua+Teste').status_code,503)
+            response=self.c.get('/api/mapa/buscar-endereco?q=Rua+Teste')
+            self.assertEqual(response.status_code,503)
+            self.assertIn('não configurada',response.json['message'])
 
     def test_dashboard_indicadores_e_filtros(self):
         gestor=self.login('gestor@example.com')
