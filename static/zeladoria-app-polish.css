@@ -37,3 +37,56 @@ body.dark-mode #app .app-map-card{background:#1d3248;border-color:var(--line)}bo
 body.dark-mode #app .app-category-grid :is(.cat-1,.cat-5) > span {
   color: #245c91;
 }
+
+
+
+/* Moldura mobile padronizada final */
+@media (min-width: 768px) {
+
+  .ux-redesign #app .mobile-wrap {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .ux-redesign #app .phone {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    height: min(820px, calc(100dvh - 80px));
+    min-height: 0;
+    margin: 0 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .ux-redesign #app .screen {
+    box-sizing: border-box;
+    min-height: 100%;
+    height: auto;
+  }
+
+  .ux-redesign #app .screen[style*="block"]:has(> .bottom) {
+    display: flex !important;
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+
+  .ux-redesign #app .screen[style*="block"]:has(> .bottom) > * {
+    flex-shrink: 0;
+  }
+
+  .ux-redesign #app .screen > .back {
+    align-self: flex-start;
+  }
+
+  .ux-redesign #app .screen > .bottom {
+    margin-top: auto;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+  }
+
+}
